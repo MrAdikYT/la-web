@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inverzní matice</title>
+<link rel="stylesheet" href="../assets/course.css?v=5">
+<style>
+pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;line-height:1.6;overflow-x:auto}
+.ex{overflow-x:auto}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/la-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">← Menu</a> · <a href="0003-zpetne-dosazeni.html">← Zpětné dosazení</a> · <a href="0005-cvicny-test-2.html">Cvičný test 2 →</a> · <a href="../reference/tahak.html">Tahák</a></nav>
+
+<header class="lesson">
+<div class="kicker">LA · test 2 · oblast 4 (4 body)</div>
+<h1>Inverzní matice</h1>
+<p class="lede">Výpočet A⁻¹ Gaussovou-Jordanovou metodou [A | I] ~ [I | A⁻¹], zkouška a řešení soustavy x = A⁻¹·b.</p>
+</header>
+
+<h2>1. Definice</h2>
+<p>Inverzní matice k čtvercové A je matice A<sup>−1</sup>, pro kterou <b>A·A<sup>−1</sup> = A<sup>−1</sup>·A = I</b>. Existuje jen pro <b>regulární</b> matici (det A ≠ 0, hodnost n). Matice bez inverze je <b>singulární</b>.</p>
+
+<h2>2. Výpočet: [A | I] ~ [I | A<sup>−1</sup>]</h2>
+<div class="box rule"><ol>
+<li>Napiš vedle A jednotkovou matici I.</li>
+<li>Řádkovými úpravami (vždy celé řádky, obě poloviny) udělej vlevo nuly pod diagonálou, pak nad diagonálou.</li>
+<li>Vyděl řádky, aby vlevo byly na diagonále jedničky.</li>
+<li>Vpravo je A<sup>−1</sup>. Zkouška: A·A<sup>−1</sup> = I.</li>
+</ol></div>
+<p>Pokud vlevo vyjde nulový řádek, matice je singulární a inverze neexistuje.</p>
+<div class="ex" id="ex1"></div>
+<p>Pro 2×2 je vzorec: <span class="f">A = [a b; c d] → A<sup>−1</sup> = 1/(ad − bc) · [d −b; −c a]</span>.</p>
+
+<h2>3. Řešení soustavy pomocí inverze</h2>
+<div class="formula">A·x = b  ⇒  x = A<sup>−1</sup>·b</div>
+<p>Hodí se, když řešíš víc soustav se stejnou maticí A (jen jiné b). Násobí se <b>zleva</b>: A<sup>−1</sup>·b, ne b·A<sup>−1</sup>.</p>
+
+<h2>4. Vlastnosti</h2>
+<ul>
+<li>(A<sup>−1</sup>)<sup>−1</sup> = A,  (AB)<sup>−1</sup> = B<sup>−1</sup>A<sup>−1</sup>,  (A<sup>T</sup>)<sup>−1</sup> = (A<sup>−1</sup>)<sup>T</sup>.</li>
+<li>Elementární řádková úprava = násobení zleva <b>elementární maticí</b>: tu dostaneš, když stejnou úpravu provedeš na I.</li>
+<li>Výhodný výpočet: C<sup>−1</sup>Av + C<sup>−1</sup>Bv = C<sup>−1</sup>(A + B)v.</li>
+</ul>
+
+<h2>Kvíz</h2>
+<div id="q1"></div>
+
+<h2>Procvičování: nekonečné příklady</h2>
+<p class="side">Hodnoty se mění. Zlomky piš jako 3/5, záporná čísla s mínusem. Počítej na papír, jako na testu.</p>
+<h3>Inverzní matice</h3>
+<div id="d1"></div>
+<h3>Soustava pomocí inverze</h3>
+<div id="d2"></div>
+<h3>Elementární matice</h3>
+<div id="d3"></div>
+
+<p class="side"><b>Zdroj:</b> cvičení a neřešené příklady z webu garanta předmětu (Lineární algebra pro program Informatika, VŠB-TUO, FEI).</p>
+</main>
+
+<script src="../assets/quiz.js?v=5"></script>
+<script src="../assets/la.js?v=5"></script>
+<script>
+Quiz.mount("q1",LA.mix([
+ {q:"Inverzní matice existuje, právě když:",a:["je matice čtvercová a regulární","je matice symetrická","má matice nenulové všechny prvky"],ok:0,why:"Regulární = det ≠ 0, plná hodnost."},
+ {q:"Soustavu A·x = b řešíme pomocí inverze jako:",a:["x = A<sup>−1</sup>·b","x = b·A<sup>−1</sup>","x = A·b<sup>−1</sup>"],ok:0,why:"Vynásob rovnici zleva A<sup>−1</sup>."},
+ {q:"(A·B)<sup>−1</sup> =",a:["B<sup>−1</sup>·A<sup>−1</sup>","A<sup>−1</sup>·B<sup>−1</sup>","A·B"],ok:0,why:"Stejně jako u transpozice se pořadí otočí."},
+ {q:"Při úpravě [A | I] vyšel vlevo nulový řádek. Znamená to:",a:["inverze neexistuje","A<sup>−1</sup> = O","udělal jsem chybu, vždy existuje"],ok:0,why:"Matice je singulární."},
+ {q:"Elementární matici pro úpravu r<sub>2</sub> + 3r<sub>1</sub> → r<sub>2</sub> dostanu:",a:["stejnou úpravou jednotkové matice","transpozicí A","inverzí A"],ok:0,why:"E·A provede úpravu na A."}
+]));
+const F=LA.F,A=[[0,1,1],[-1,2,-1],[1,-2,0]].map(r=>r.map(x=>F(x)));const W=A.map((r,i)=>r.concat([0,1,2].map(j=>F(i===j?1:0))));
+document.getElementById('ex1').innerHTML='Příklad: A = '+LA.M(A)+LA.showSteps(LA.gauss(W,3,true).steps,3)+'A<sup>−1</sup> = '+LA.M(LA.inv(A));
+LA.mount("d1",LA.G.inverse);
+LA.mount("d2",LA.G.invSolve);
+LA.mount("d3",LA.G.elemMatrix);
+</script>
+</body>
+</html>

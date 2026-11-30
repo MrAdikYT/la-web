@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soustavy s více neznámými a zpětné dosazení</title>
+<link rel="stylesheet" href="../assets/course.css?v=5">
+<style>
+pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;line-height:1.6;overflow-x:auto}
+.ex{overflow-x:auto}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/la-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">← Menu</a> · <a href="0002-gaussova-eliminace.html">← Gauss</a> · <a href="0004-inverzni-matice.html">Inverzní matice →</a> · <a href="../reference/tahak.html">Tahák</a></nav>
+
+<header class="lesson">
+<div class="kicker">LA · test 2 · oblast 3 (4 body)</div>
+<h1>Soustavy s více neznámými a zpětné dosazení</h1>
+<p class="lede">Soustava je už (částečně) upravená do schodovitého tvaru, neznámých je víc než rovnic. Zvolíš parametry a odspodu dopočítáš ostatní.</p>
+</header>
+
+<h2>1. Schodovitý tvar</h2>
+<p>V každém dalším řádku začínají nenulové koeficienty víc vpravo (schod). Neznámá na začátku schodu je <b>vedoucí</b> (bázová), ostatní jsou <b>volné</b> a stanou se parametry.</p>
+<div class="formula">počet parametrů = počet neznámých − počet nenulových řádků</div>
+
+<h2>2. Postup</h2>
+<div class="box rule"><ol>
+<li>Pokud soustava ještě není schodovitá, dokonči eliminaci (vynuluj, co je pod schodem).</li>
+<li>Volné neznámé = parametry (x<sub>3</sub> = p, x<sub>5</sub> = q). Zadání obvykle řekne, kterou zvolit.</li>
+<li>Z poslední rovnice vyjádři její vedoucí neznámou, dosaď do předposlední, a tak dál nahoru.</li>
+<li>Zapiš řešení jako vektor a udělej zkoušku.</li>
+</ol></div>
+
+<h2>3. Vzorový příklad</h2>
+<pre class="calc">x₁ + 2x₂ −  x₃ +  x₄ = 4
+      x₂ +  x₃ −  x₄ = 1
+                 2x₄ = 2
+
+4 neznámé, 3 rovnice → 1 parametr. Schod chybí u x₃ → x₃ = p.
+3. rovnice:  2x₄ = 2               → x₄ = 1
+2. rovnice:  x₂ + p − 1 = 1        → x₂ = 2 − p
+1. rovnice:  x₁ + 2(2 − p) − p + 1 = 4 → x₁ = −1 + 3p
+
+x = [−1 + 3p, 2 − p, p, 1] = [−1, 2, 0, 1] + p·[3, −1, 1, 0],  p ∈ ℝ</pre>
+<p>Část „b) řešení pro x<sub>2</sub> = 1“: dosaď konkrétní hodnotu parametru. Tady by x<sub>2</sub> = 1 znamenalo p = 1 a x = [2, 1, 1, 1].</p>
+<div class="box trap"><b>Pozor:</b> parametr volíš u neznámé <b>bez schodu</b>. Kdybys zvolil vedoucí neznámou, nemusí to vyjít. Odpovědi tu piš jako výrazy, např. <span class="f">-1+3p</span>, <span class="f">(1+3p)/2</span>, <span class="f">2-p+q</span>.</div>
+
+<h2>Kvíz</h2>
+<div id="q1"></div>
+
+<h2>Procvičování: nekonečné příklady</h2>
+<p class="side">Hodnoty se mění. Zlomky piš jako 3/5, záporná čísla s mínusem. Počítej na papír, jako na testu.</p>
+<h3>Zpětné dosazení s parametry</h3>
+<div id="d1"></div>
+<h3>Soustava 3 rovnic s parametrem</h3>
+<div id="d2"></div>
+
+<p class="side"><b>Zdroj:</b> cvičení a neřešené příklady z webu garanta předmětu (Lineární algebra pro program Informatika, VŠB-TUO, FEI).</p>
+</main>
+
+<script src="../assets/quiz.js?v=5"></script>
+<script src="../assets/la.js?v=5"></script>
+<script>
+Quiz.mount("q1",LA.mix([
+ {q:"Soustava 3 nenulových rovnic o 5 neznámých (bez sporu) má řešení s počtem parametrů:",a:["2","3","5"],ok:0,why:"5 − 3 = 2."},
+ {q:"Jako parametr volíme neznámou:",a:["která nemá schod (není vedoucí)","která je v poslední rovnici","s největším koeficientem"],ok:0,why:"Vedoucí neznámé se vždy dopočítají z rovnic."},
+ {q:"Zpětné dosazení začíná:",a:["poslední rovnicí","první rovnicí","rovnicí s nejvíce neznámými"],ok:0,why:"Odspodu, každá rovnice přidá jednu vedoucí neznámou."},
+ {q:"Řešení [1 + p, p, −1 + 3p, 0] pro p = 1 je:",a:["[2, 1, 2, 0]","[1, 1, −1, 0]","[2, 1, 3, 1]"],ok:0,why:"Dosaď p = 1 do každé složky."}
+]));
+
+LA.mount("d1",LA.G.backSub);
+LA.mount("d2",LA.G.gaussType);
+</script>
+</body>
+</html>

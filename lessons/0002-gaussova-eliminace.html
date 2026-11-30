@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaussova eliminace: soustavy tří rovnic</title>
+<link rel="stylesheet" href="../assets/course.css?v=5">
+<style>
+pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;line-height:1.6;overflow-x:auto}
+.ex{overflow-x:auto}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/la-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">← Menu</a> · <a href="0001-maticove-operace.html">← Matice</a> · <a href="0003-zpetne-dosazeni.html">Zpětné dosazení →</a> · <a href="../reference/tahak.html">Tahák</a></nav>
+
+<header class="lesson">
+<div class="kicker">LA · test 2 · oblast 2 (4 body)</div>
+<h1>Gaussova eliminace: soustavy tří rovnic</h1>
+<p class="lede">Rozšířená matice, elementární řádkové úpravy, schodovitý tvar a zpětné dosazení. Soustava může mít jedno řešení, žádné, nebo nekonečně mnoho.</p>
+</header>
+
+<h2>1. Zápis soustavy</h2>
+<p>Soustavu m rovnic o n neznámých zapíšeme jako A·x = b. <b>Rozšířená matice</b> [A | b] je matice soustavy doplněná sloupcem pravých stran.</p>
+
+<h2>2. Elementární řádkové úpravy</h2>
+<ol>
+<li>záměna dvou řádků,</li>
+<li>vynásobení řádku nenulovým číslem,</li>
+<li>přičtení násobku jiného řádku.</li>
+</ol>
+<p>Úpravy nemění množinu řešení. Cíl Gaussovy metody: <b>pod diagonálou nuly</b> (schodovitý tvar). Pak řešíme odspodu <b>zpětným dosazením</b>.</p>
+<div class="box rule"><b>Postup:</b> 1. řádkem vynuluj 1. sloupec ve 2. a 3. řádku, pak 2. řádkem 2. sloupec ve 3. řádku. Ať nepracuješ se zlomky, násob celé řádky: r<sub>2</sub>: 3r<sub>2</sub> − r<sub>1</sub>. Pokud je to výhodné, prohoď řádky, aby nahoře byla 1.</div>
+
+<h2>3. Vzorový příklad</h2>
+<div class="ex" id="ex1"></div>
+<p>Nahoru jsme dali řádek s jedničkou (r<sub>1</sub> ↔ r<sub>2</sub>), ať se dobře nuluje. Poslední řádek: 35x<sub>3</sub> = 105 → x<sub>3</sub> = 3. Druhý: 4x<sub>2</sub> − 5·3 = −11 → x<sub>2</sub> = 1. První: x<sub>1</sub> + 3·1 − 3 = 2 → x<sub>1</sub> = 2. <b>Zkouška</b> dosazením do původních rovnic se vyplatí vždy.</p>
+
+<h2>4. Kolik řešení</h2>
+<table>
+<tr><th>po eliminaci</th><th>výsledek</th></tr>
+<tr><td>schody na každém řádku, žádný nulový řádek</td><td><b>právě jedno</b> řešení</td></tr>
+<tr><td>řádek 0 0 0 | c, kde c ≠ 0 (0 = c)</td><td><b>žádné</b> řešení</td></tr>
+<tr><td>řádek 0 0 0 | 0 (vynuluje se celý)</td><td><b>nekonečně mnoho</b>, neznámá bez schodu = parametr</td></tr>
+</table>
+<p>Při nekonečně mnoha řešeních zvol neznámou bez schodu jako parametr (x<sub>3</sub> = p) a ostatní vyjádři pomocí p. Například pro x<sub>1</sub> + 2x<sub>2</sub> − x<sub>3</sub> = 5, −x<sub>2</sub> + x<sub>3</sub> = −3: x<sub>3</sub> = p, x<sub>2</sub> = p + 3, x<sub>1</sub> = −p − 1, tedy x = [−1 − p, 3 + p, p], p ∈ ℝ.</p>
+<p><b>Gaussova-Jordanova metoda</b> pokračuje dál: nuly i <b>nad</b> diagonálou a jedničky na diagonále. Řešení se pak přečte přímo z posledního sloupce.</p>
+<p><b>Homogenní</b> soustava (b = 0) má vždy aspoň nulové (triviální) řešení.</p>
+
+<h2>Kvíz</h2>
+<div id="q1"></div>
+
+<h2>Procvičování: nekonečné příklady</h2>
+<p class="side">Hodnoty se mění. Zlomky piš jako 3/5, záporná čísla s mínusem. Počítej na papír, jako na testu.</p>
+<h3>Jedno řešení</h3>
+<div id="d1"></div>
+<h3>Kolik řešení? (jedno, žádné, nekonečně)</h3>
+<div id="d2"></div>
+
+<p class="side"><b>Zdroj:</b> cvičení a neřešené příklady z webu garanta předmětu (Lineární algebra pro program Informatika, VŠB-TUO, FEI).</p>
+</main>
+
+<script src="../assets/quiz.js?v=5"></script>
+<script src="../assets/la.js?v=5"></script>
+<script>
+Quiz.mount("q1",LA.mix([
+ {q:"Po eliminaci vyšel poslední řádek [0 0 0 | 4]. Soustava má:",a:["žádné řešení","jedno řešení","nekonečně mnoho řešení"],ok:0,why:"Řádek znamená 0 = 4, to nejde."},
+ {q:"Po eliminaci vyšel poslední řádek [0 0 0 | 0] a dva řádky se schody. Soustava 3 rovnic o 3 neznámých má:",a:["nekonečně mnoho řešení s 1 parametrem","žádné řešení","právě jedno řešení"],ok:0,why:"Zbydou 2 rovnice o 3 neznámých, jedna neznámá je volná."},
+ {q:"Která úprava NENÍ elementární řádková úprava?",a:["vynásobení řádku nulou","záměna dvou řádků","přičtení násobku jiného řádku"],ok:0,why:"Násobit se smí jen nenulovým číslem, jinak se ztratí rovnice."},
+ {q:"Homogenní soustava A·x = 0:",a:["má vždy aspoň nulové řešení","nemá nikdy řešení","má vždy nekonečně řešení"],ok:0,why:"x = 0 vyhovuje vždy, další řešení jen když je jich nekonečně."},
+ {q:"Gaussova-Jordanova metoda na rozdíl od Gaussovy:",a:["nuluje i nad diagonálou","nepotřebuje rozšířenou matici","dělá jen záměny řádků"],ok:0,why:"Výsledek je [I | x], řešení se přečte bez dosazování."}
+]));
+const F=LA.F,A=[[3,-2,2,10],[1,3,-1,2],[2,2,3,15]].map(r=>r.map(x=>F(x)));const g=LA.gauss(A,1);
+document.getElementById('ex1').innerHTML=LA.eqs(A.map(r=>r.slice(0,3)),A.map(r=>r[3]))+LA.showSteps(g.steps,1);
+LA.mount("d1",LA.G.gaussUnique);
+LA.mount("d2",LA.G.gaussType);
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matice a maticové operace</title>
+<link rel="stylesheet" href="../assets/course.css?v=5">
+<style>
+pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;line-height:1.6;overflow-x:auto}
+.ex{overflow-x:auto}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/la-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">← Menu</a> · <a href="0002-gaussova-eliminace.html">Gauss →</a> · <a href="../reference/tahak.html">Tahák</a></nav>
+
+<header class="lesson">
+<div class="kicker">LA · test 2 · oblast 1 (3 body)</div>
+<h1>Matice a maticové operace</h1>
+<p class="lede">Typy matic, transpozice, součet, násobek a součin matic. Na testu: lineární kombinace matic, matice krát vektor, součin dvou matic a A·A.</p>
+</header>
+
+<h2>1. Matice</h2>
+<p>Matice typu m×n má m řádků a n sloupců, prvek a<sub>ij</sub> je v i-tém řádku a j-tém sloupci. <b>Čtvercová</b> má m = n. Speciální matice:</p>
+<ul>
+<li><b>jednotková</b> I: jedničky na diagonále, jinde nuly,</li>
+<li><b>nulová</b> O: samé nuly,</li>
+<li><b>diagonální</b>: mimo diagonálu nuly,</li>
+<li><b>symetrická</b>: A = A<sup>T</sup>; <b>antisymetrická</b>: A = −A<sup>T</sup>.</li>
+</ul>
+<p>Dvě matice se rovnají, když mají stejný typ a stejné prvky na stejných místech.</p>
+
+<h2>2. Transpozice, násobek, součet</h2>
+<ul>
+<li><b>Transpozice</b> A<sup>T</sup>: řádky se stanou sloupci, (A<sup>T</sup>)<sub>ij</sub> = a<sub>ji</sub>. Typ m×n → n×m.</li>
+<li><b>Násobek</b> kA: každý prvek krát k.</li>
+<li><b>Součet</b> A + B: jen pro stejný typ, sčítá se po pozicích.</li>
+</ul>
+<div class="box rule"><b>Lineární kombinace</b> C = 2A − 3B: pro každou pozici c<sub>ij</sub> = 2a<sub>ij</sub> − 3b<sub>ij</sub>. Počítej po řádcích a dávej pozor na znaménka (−3 · (−1) = +3).</div>
+
+<h2>3. Součin matic</h2>
+<p>A·B existuje, jen když <b>počet sloupců A = počet řádků B</b>. Typ výsledku: (m×<b>n</b>)·(<b>n</b>×q) = m×q.</p>
+<div class="formula">c<sub>ij</sub> = a<sub>i1</sub>b<sub>1j</sub> + a<sub>i2</sub>b<sub>2j</sub> + … + a<sub>in</sub>b<sub>nj</sub>    (i-tý řádek A · j-tý sloupec B)</div>
+<div class="ex" id="ex1"></div>
+<ul>
+<li>Obecně <b>AB ≠ BA</b> (často BA ani neexistuje).</li>
+<li>A·I = A, I·A = A, A·O = O.</li>
+<li>A(BC) = (AB)C, A(B + C) = AB + AC.</li>
+<li><b>(AB)<sup>T</sup> = B<sup>T</sup>A<sup>T</sup></b> (pořadí se otočí).</li>
+</ul>
+<div class="box trap"><b>Častá chyba:</b> násobit po pozicích jako u součtu. Součin je vždy řádek × sloupec. A·A ≠ matice druhých mocnin prvků.</div>
+
+<h2>Kvíz</h2>
+<div id="q1"></div>
+
+<h2>Procvičování: nekonečné příklady</h2>
+<p class="side">Hodnoty se mění. Zlomky piš jako 3/5, záporná čísla s mínusem. Počítej na papír, jako na testu.</p>
+<h3>Lineární kombinace matic</h3>
+<div id="d1"></div>
+<h3>Matice krát vektor</h3>
+<div id="d2"></div>
+<h3>Součin matic</h3>
+<div id="d3"></div>
+<h3>A · A</h3>
+<div id="d4"></div>
+<h3>Transpozice a součin</h3>
+<div id="d5"></div>
+
+<p class="side"><b>Zdroj:</b> cvičení a neřešené příklady z webu garanta předmětu (Lineární algebra pro program Informatika, VŠB-TUO, FEI).</p>
+</main>
+
+<script src="../assets/quiz.js?v=5"></script>
+<script src="../assets/la.js?v=5"></script>
+<script>
+Quiz.mount("q1",LA.mix([
+ {q:"Matice A je typu 3×2 a B typu 2×4. Jakého typu je A·B?",a:["3×4","2×2","součin neexistuje"],ok:0,why:"Vnitřní rozměry (2 a 2) se shodují, zbydou vnější: 3×4."},
+ {q:"A je 3×3 a B je 3×2. Které součiny existují?",a:["jen A·B","jen B·A","A·B i B·A"],ok:0,why:"B·A: (3×2)·(3×3), 2 ≠ 3, nejde."},
+ {q:"(A·B)<sup>T</sup> je rovno:",a:["B<sup>T</sup>·A<sup>T</sup>","A<sup>T</sup>·B<sup>T</sup>","A·B"],ok:0,why:"Při transpozici součinu se pořadí otočí."},
+ {q:"Prvek c<sub>23</sub> součinu C = A·B je:",a:["2. řádek A krát 3. sloupec B","3. řádek A krát 2. sloupec B","a<sub>23</sub>·b<sub>23</sub>"],ok:0,why:"Index řádku z A, index sloupce z B."},
+ {q:"Pro čtvercové matice obecně platí:",a:["A·B ≠ B·A","A·B = B·A","A·B = A + B"],ok:0,why:"Násobení matic není komutativní."}
+]));
+const A=LA.F,EA=[[1,1,0],[-1,1,2],[2,0,-1]].map(r=>r.map(x=>A(x))),EB=[[1,0],[-2,2],[0,1]].map(r=>r.map(x=>A(x)));
+document.getElementById('ex1').innerHTML='Příklad: '+LA.M(EA)+' · '+LA.M(EB)+' = '+LA.M(LA.mm(EA,EB))+'<br><span class="side">c<sub>11</sub> = 1·1 + 1·(−2) + 0·0 = −1, c<sub>32</sub> = 2·0 + 0·2 + (−1)·1 = −1</span>';
+LA.mount("d1",LA.G.linComb);
+LA.mount("d2",LA.G.matVec);
+LA.mount("d3",LA.G.matMul);
+LA.mount("d4",LA.G.matSq);
+LA.mount("d5",LA.G.transpose);
+</script>
+</body>
+</html>
