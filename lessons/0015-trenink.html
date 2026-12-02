@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trénink před testem</title>
+<link rel="stylesheet" href="../assets/course.css?v=9">
+<style>
+pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;line-height:1.55;font-size:.92rem;overflow-x:auto}
+.ex{overflow-x:auto}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/la-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">← Menu</a> · <a href="0014-dalsi-typy-zadani.html">← Další typy zadání</a> · <a href="0010-cvicny-test-2.html">Cvičný test 2 →</a> · <a href="../reference/tahak-2.html">Tahák</a></nav>
+
+<header class="lesson">
+<div class="kicker">LA · test 2 · opakování</div>
+<h1>Trénink před testem</h1>
+<p class="lede">Všechny typy pomíchané dohromady, tak jako na testu. Nejdřív poznat, co se po tobě chce, pak počítat.</p>
+</header>
+<h2>1. Poznej postup</h2>
+<p>Na testu se nejvíc bodů ztratí tím, že se začne špatnou maticí. Tady <b>nic nepočítej</b>, jen rozhodni, co uděláš jako první. Cíl je 12 z 12.</p>
+<div id="q1"></div>
+
+<h2>2. Osm smíšených příkladů</h2>
+<p>Vezmi papír, počítej popořadě a řešení otevři, až budeš mít svoje. U každého nejdřív řekni, o který typ jde.</p>
+<div id="sol"></div>
+
+<h2>3. Nejčastější chyby</h2>
+<table>
+<tr><th>chyba</th><th>jak na to</th></tr>
+<tr><td>sloupce místo řádků</td><td>Hledáš čísla α? Sloupce. Hledáš bázi ⟨…⟩? Řádky.</td></tr>
+<tr><td>zapomenutá pravá strana</td><td>Při odčítání řádků počítej i číslo za čarou.</td></tr>
+<tr><td>znaménka</td><td>−(−2) = +2. Piš mezikroky, ne jen výsledek.</td></tr>
+<tr><td>chybějící mocnina</td><td>x² + 3 je (1, 0, 3), ne (1, 3).</td></tr>
+<tr><td>„0 = 5, to mám blbě“</td><td>Nemusíš. Může to být správná odpověď: není kombinací, vzor neexistuje. Zkontroluj výpočet a napiš to.</td></tr>
+<tr><td>jen jeden vzor</td><td>Když zadání chce všechny, musí tam být p ∈ ℝ.</td></tr>
+<tr><td>chybí závěr</td><td>Poslední řádek je vždycky věta s odpovědí.</td></tr>
+</table>
+
+<h2>4. Jak rozložit 35 minut</h2>
+<ol>
+<li>Přečti všechny čtyři úlohy a začni tou, která ti jde nejlíp.</li>
+<li>Na jednu úlohu počítej asi <b>8 minut</b>. První je za 3 body, nezdržuj se u ní déle než u ostatních.</li>
+<li>Po 10 minutách bez pokroku přejdi na další a vrať se na konci.</li>
+<li>U úlohy se zobrazením udělej určitě obraz, bývá rychlejší než vzor.</li>
+<li>Piš úpravy vedle matice (r<sub>2</sub> − 2r<sub>1</sub>). Když se spleteš v čísle, je aspoň vidět správný postup.</li>
+<li>Vycházejí zlomky? Prohoď řádky, aby byla nahoře jednička.</li>
+<li>Zbylý čas dej zkouškám. Kalkulačku mít nebudeš, dosazení ji nahradí.</li>
+</ol>
+<div class="box rule"><b>Pořád dokola:</b> sestav matici → eliminuj → přečti výsledek → zkouška → odpověď větou.</div>
+<p><b>Dál:</b> <a href="0010-cvicny-test-2.html">Cvičný test 2 se stopkami →</a></p>
+</main>
+
+<script src="../assets/quiz.js?v=9"></script>
+<script src="../assets/la.js?v=9"></script>
+<script src="../assets/vec.js?v=9"></script>
+<script src="../assets/trenink.js?v=9"></script>
+<script>
+const K=LA.K;
+Quiz.mount("q1",LA.mix([
+ {q:"Jsou vektory (1, 2, 0), (3, 1, 1), (0, 5, −1) lineárně závislé?",a:["vektory do sloupců, vpravo nuly, spočítat nenulové řádky","vektory do sloupců, za čáru první z nich","dosadit je do rovnic"],ok:0,why:"Oblast 1. Schodů méně než vektorů → závislé."},
+ {q:"Vyjádřete (4, 1, 7) pomocí u = (1, 0, 2) a v = (2, 1, 3).",a:["u, v do sloupců, (4, 1, 7) za čáru","všechny tři vektory do řádků","u, v do sloupců, za čáru nuly"],ok:0,why:"Oblast 2, lineární kombinace. Cíl patří za čáru."},
+ {q:"Najděte bázi ⟨(1, 2, 1), (2, 4, 2), (0, 1, 3)⟩.",a:["vektory do řádků, nenulové řádky jsou báze","zvolit parametry p, q","vektory do sloupců, (0, 1, 3) za čáru"],ok:0,why:"Oblast 3, podprostor zadaný vektory."},
+ {q:"Najděte bázi {x ∈ ℝ<sup>4</sup>: x<sub>1</sub> − x<sub>2</sub> + x<sub>4</sub> = 0}.",a:["neznámé bez schodu zvolit a rozdělit podle písmen","opsat (1, −1, 0, 1) jako bázi","spočítat determinant"],ok:0,why:"Oblast 3, zadané rovnicí. (1, −1, 0, 1) jsou jen čísla z rovnice, není to řešení. Dimenze je 4 − 1 = 3."},
+ {q:"A(1, 0) = (2, 5), A(1, 1) = (0, 3). Určete A(4, 1).",a:["(4, 1) složit z (1, 0) a (1, 1)","(4, 1) složit z (2, 5) a (0, 3)","vynásobit (2, 5) a (0, 3)"],ok:0,why:"Oblast 4, hledáš obraz. Zadaný vektor je vzor, skládá se ze vzorů."},
+ {q:"A(1, 0) = (2, 5), A(1, 1) = (0, 3). Najděte vzor vektoru (4, 1).",a:["(4, 1) složit z (2, 5) a (0, 3)","(4, 1) složit z (1, 0) a (1, 1)","dosadit 4 a 1 do předpisu"],ok:0,why:"Oblast 4, hledáš vzor. Zadaný vektor je obraz, skládá se z obrazů."},
+ {q:"f(x, y) = (x + y, 3x). Určete obraz vektoru (2, 5).",a:["dosadit x = 2, y = 5","řešit x + y = 2, 3x = 5","složit (2, 5) z (1, 3) a (1, 0)"],ok:0,why:"Předpis máš, obraz je pouhé dosazení: (7, 6)."},
+ {q:"f(x, y) = (x + y, 3x). Najděte vzor vektoru (2, 3).",a:["řešit x + y = 2, 3x = 3","dosadit x = 2, y = 3","násobit (2, 3) číslem 3"],ok:0,why:"Hledáš, co se do stroje vložilo. Vyjde (1, 1)."},
+ {q:"Tvoří x² + 1, x − 2, 3x² bázi P<sub>2</sub>?",a:["přepsat na trojice čísel a zjistit nezávislost","dosadit x = 0, x = 1, x = 2","spočítat kořeny polynomů"],ok:0,why:"(1, 0, 1), (0, 1, −2), (3, 0, 0). Jsou tři a dim P<sub>2</sub> = 3, takže stačí nezávislost."},
+ {q:"Tvoří (1, 2, 3, 4), (0, 1, 0, 1), (2, 2, 1, 0) bázi ℝ<sup>4</sup>?",a:["ne, jsou jen tři, hotovo bez počítání","musí se spočítat determinant","ano, nejsou to násobky"],ok:0,why:"Báze ℝ<sup>4</sup> má přesně 4 vektory."},
+ {q:"Jsou (1, 5), (2, −3), (7, 1) závislé?",a:["ano, tři vektory v ℝ<sup>2</sup> vždy, bez počítání","musí se eliminovat","ne, nejsou to násobky"],ok:0,why:"Víc vektorů, než je dimenze, je závislých vždycky."},
+ {q:"Najděte bázi {(2a, a − b, b) : a, b ∈ ℝ}.",a:["rozdělit na a·(…) + b·(…) a ověřit nezávislost","dosadit a = 1, b = 1 a vzít jeden vektor","položit rovno nule a řešit soustavu"],ok:0,why:"a·(2, 1, 0) + b·(0, −1, 1), nejsou to násobky, dimenze 2."}
+]).map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]));
+LA.solved("sol",[
+ ['1. Jsou (1, 0, 2), (2, 1, 3), (0, 1, −1) nezávislé? Pokud ne, najdi závislost.',K.dep([[1,0,2],[2,1,3],[0,1,-1]])],
+ ['2. Báze ℝ³?',K.dep([[1,1,0],[1,0,1],[0,1,1]])],
+ ['3. Lineární kombinace',K.comb([[1,0,1],[1,1,0],[0,1,1]],[5,3,4])],
+ ['4. Písmeno v zadání',K.lkPar([[1,0,1],[0,1,1]],[2,2,4],1)],
+ ['5. Podprostor zadaný vektory',K.span([[1,1,0,2],[2,1,1,3],[0,1,-1,1]])],
+ ['6. Podprostor zadaný rovnicí',K.hom([[1,-1,2]],true)],
+ ['7a. Zobrazení předpisem, obraz',K.fob([[1,-1,0],[0,1,2]],[2,1,-1])],
+ ['7b. Totéž zobrazení, vzory',K.fvz([[1,-1,0],[0,1,2]],[1,3])],
+ ['8. Zobrazení zadané obrazy',K.map({B:[[1,2],[0,1]],I:[[1,1],[2,0]],u:[3,4]})]]);
+</script>
+</body>
+</html>

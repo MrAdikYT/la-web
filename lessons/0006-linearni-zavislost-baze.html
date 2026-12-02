@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lineární závislost, nezávislost a báze</title>
-<link rel="stylesheet" href="../assets/course.css?v=8">
+<link rel="stylesheet" href="../assets/course.css?v=9">
 <style>
 pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;line-height:1.55;font-size:.92rem;overflow-x:auto}
 .ex{overflow-x:auto}
@@ -79,6 +79,17 @@ w = (2, 5, 1)</pre>
 </table>
 <div class="box trap"><b>Zkratky:</b> čtyři vektory v ℝ<sup>3</sup> jsou závislé vždy (je jich víc než dimenze). Závislé jsou i tehdy, když je jeden z nich samé nuly nebo když je jeden násobkem druhého.</div>
 
+<h2>Spočítej to se mnou</h2>
+<p class="side">Jeden příklad rozdělený na kroky. Každý se hned zkontroluje, další se ukáže až po něm. Když nevíš, klikni na „Nevím, ukaž“.</p>
+<div id="g1"></div>
+
+<h2>Vzpomeň si</h2>
+<p class="side">Odpověz nahlas nebo na papír a teprve pak otevři. Co si vybavíš sám, to si budeš pamatovat i zítra.</p>
+<details class="recall"><summary>Co znamená, že jsou vektory závislé?</summary><p>Aspoň jeden jde složit z ostatních, je zbytečný.</p></details>
+<details class="recall"><summary>Přesná definice nezávislosti, kterou chtějí na papíře?</summary><p>α<sub>1</sub>v<sub>1</sub> + … + α<sub>k</sub>v<sub>k</sub> = o platí jen pro α<sub>1</sub> = … = α<sub>k</sub> = 0.</p></details>
+<details class="recall"><summary>Po eliminaci máš 3 vektory a 2 nenulové řádky. Závěr?</summary><p>2 &lt; 3, vektory jsou závislé.</p></details>
+<details class="recall"><summary>Které dvě věci musí platit, aby to byla báze?</summary><p>Vektory jsou nezávislé a je jich přesně tolik, kolik je dimenze (v ℝ<sup>3</sup> tři).</p></details>
+
 <h2>Řešené příklady ze sbírky</h2>
 <p class="side">Úlohy na testu mají být typově podobné právě těmto. Nejdřív je zkus sám na papír, pak otevři řešení.</p>
 <div id="sol"></div>
@@ -96,11 +107,13 @@ w = (2, 5, 1)</pre>
 <p class="side"><b>Zdroj:</b> cvičení 6–8 a neřešené příklady k procvičení z webu garanta předmětu (Lineární algebra pro program Informatika, VŠB-TUO, FEI).</p>
 </main>
 
-<script src="../assets/quiz.js?v=8"></script>
-<script src="../assets/la.js?v=8"></script>
-<script src="../assets/vec.js?v=8"></script>
+<script src="../assets/quiz.js?v=9"></script>
+<script src="../assets/la.js?v=9"></script>
+<script src="../assets/vec.js?v=9"></script>
+<script src="../assets/trenink.js?v=9"></script>
 <script>
 const K=LA.K;
+LA.guide("g1",LA.W.dep);
 LA.solved("sol",[
  ['Sbírka, téma 6, příklad 1a',K.dep([[2,-1,0,3],[1,2,5,-4],[7,-1,5,8]])],
  ['Sbírka, téma 6, příklad 1b',K.dep([[1,2,-2,0],[3,4,-1,1],[1,5,7,0],[-2,3,3,-2]])],

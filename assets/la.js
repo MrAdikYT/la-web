@@ -137,7 +137,7 @@
       if(task.hint){const h=document.createElement('p');h.className='side';h.innerHTML=task.hint;root.appendChild(h);}
       const b=document.createElement('div');b.className='db';
       const bc=document.createElement('button');bc.type='button';bc.className='p';bc.textContent='Zkontrolovat';bc.id=id+'-check';bc.onclick=()=>check();
-      const bs=document.createElement('button');bs.type='button';bs.textContent='Ukázat postup';bs.id=id+'-sol';bs.onclick=()=>show();
+      const bs=document.createElement('button');bs.type='button';bs.textContent=opt.help||'Ukázat postup';bs.id=id+'-sol';bs.onclick=()=>{show();if(opt.onDone)opt.onDone(false);};
       b.append(bc,bs);if(!opt.exam){const bn=document.createElement('button');bn.type='button';bn.textContent='Další příklad';bn.id=id+'-next';bn.onclick=next;b.appendChild(bn);}
       root.appendChild(b);
       const s=document.createElement('div');s.className='ds';s.hidden=true;root.appendChild(s);
@@ -153,9 +153,10 @@
         else p.fields.forEach((f,fi)=>{const inp=root.querySelector(`#${id}-${pi}-f${fi}`);const ok=f.check(inp.value,p.fields.map((_,k)=>root.querySelector(`#${id}-${pi}-f${k}`).value));inp.classList.toggle('ok',ok);inp.classList.toggle('bad',!ok);all++;if(ok)okN++;});});
       const win=okN===all;
       if(!opt.exam){if(!checked){tries++;if(win)good++;checked=true;}root.querySelector('.dc').textContent=cnt();}
-      if(!silent){if(win)show(true);else{const s=root.querySelector('.ds');s.hidden=false;s.innerHTML=`<b>Správně ${okN} z ${all} odpovědí.</b> Červená oprav, nebo klikni na „Ukázat postup“.`;}}
+      if(!silent){if(win){show(true);if(opt.onDone)opt.onDone(true);}else{const s=root.querySelector('.ds');s.hidden=false;s.innerHTML=`<b>Správně ${okN} z ${all} odpovědí.</b> Červená oprav, nebo klikni na „Ukázat postup“.`;}}
       return okN/all;}
     function show(win){const s=root.querySelector('.ds');s.hidden=false;s.innerHTML=(win?'<b>Správně.</b><br>':'')+task.sol;}
+    if(!opt.exam||opt.onDone)root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')check();});
     next();api.check=check;api.show=show;api.next=next;return api;
   }
 
@@ -241,5 +242,5 @@
       sol:`Stejnou úpravu proveď na jednotkové matici I: změní se jen ${i+1}. řádek. E = ${M(E)}`};};
 
   const mix=list=>{const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};return list.map(x=>{const o=sh(x.a.map((_,i)=>i));return {q:x.q,a:o.map(i=>x.a[i]),ok:o.indexOf(x.ok),why:x.why};});};
-  window.LA={num,fromNum,val,mix,F,fs,fh,M,mount,G,gauss,showSteps,eqs,inv,mm};
+  window.LA={num,fromNum,val,mix,F,fs,fh,M,mount,G,gauss,showSteps,eqs,inv,mm,sameLin};
 })();

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zobrazení zadané předpisem</title>
+<link rel="stylesheet" href="../assets/course.css?v=9">
+<style>
+pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;line-height:1.55;font-size:.92rem;overflow-x:auto}
+.ex{overflow-x:auto}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/la-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">← Menu</a> · <a href="0009-linearni-zobrazeni.html">← Lineární zobrazení</a> · <a href="0014-dalsi-typy-zadani.html">Další typy zadání →</a> · <a href="../reference/tahak-2.html">Tahák</a></nav>
+
+<header class="lesson">
+<div class="kicker">LA · test 2 · navíc k oblasti 4</div>
+<h1>Zobrazení zadané předpisem</h1>
+<p class="lede">Někdy místo ukázek dostaneš rovnou vzoreček, podle kterého stroj počítá. Je to jednodušší: obraz jen dosadíš, vzor najdeš z rovnic.</p>
+</header>
+<p class="side">Nerozumíš některému slovu? <a href="0011-vektory-od-nuly.html#slovnicek">Slovníček</a>. Nejde ti počítání s maticí? <a href="0012-soustavy-od-nuly.html">Rovnice a eliminace od nuly</a>.</p>
+
+<h2>1. Jak se předpis čte</h2>
+<p>Zadání vypadá třeba takhle:</p>
+<pre class="calc">f(x₁, x₂, x₃) = (x₁ + 2x₂ − x₃,
+                 2x₁ + x₂ + x₃)</pre>
+<p>Vložíš tři čísla x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub>. Vypadnou dvě: první spočítáš podle prvního výrazu, druhé podle druhého. Písmeno f je jméno stroje, jinde se jmenoval A.</p>
+
+<h2>2. Obraz: dosaď</h2>
+<p>Najdi obraz vektoru (1, −1, 2), tedy x<sub>1</sub> = 1, x<sub>2</sub> = −1, x<sub>3</sub> = 2:</p>
+<pre class="calc">1 + 2·(−1) − 2 = −3
+2·1 + (−1) + 2 = 3
+
+f(1, −1, 2) = (−3, 3)</pre>
+<div class="box trap"><b>Znaménka:</b> záporná čísla dosazuj vždy v závorce. Tohle jsou nejlehčí body v celé úloze, škoda je ztratit na mínusu.</div>
+
+<h2>3. Vzor: sestav rovnice</h2>
+<p>Najdi všechny vzory vektoru (3, 3). Hledáš x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub>, ze kterých vypadne 3 a 3. Výrazy z předpisu polož rovny těm číslům:</p>
+<pre class="calc">x₁ + 2x₂ − x₃ = 3
+2x₁ + x₂ + x₃ = 3
+
+1  2 −1 | 3
+2  1  1 | 3     r₂ − 2r₁
+
+1  2 −1 | 3
+0 −3  3 | −3    : (−3)
+
+1  2 −1 | 3
+0  1 −1 | 1</pre>
+<p>Neznámá x<sub>3</sub> nemá schod, zvol x<sub>3</sub> = p. Odspodu x<sub>2</sub> = 1 + p a x<sub>1</sub> = 3 − 2(1 + p) + p = 1 − p.</p>
+<pre class="calc">x = (1 − p, 1 + p, p)
+  = (1, 1, 0) + p·(−1, 1, 1)
+p ∈ ℝ</pre>
+<p><b>Zkouška</b> pro p = 0: f(1, 1, 0) = (1 + 2 − 0, 2 + 1 + 0) = (3, 3). Sedí.</p>
+
+<h2>4. Kolik může být vzorů</h2>
+<table>
+<tr><th>po eliminaci</th><th>vzorů je</th><th>co napsat</th></tr>
+<tr><td>řádek 0 0 | nenulové číslo</td><td><b>žádný</b></td><td>„Soustava nemá řešení, vektor nemá vzor.“</td></tr>
+<tr><td>schod u každé neznámé</td><td><b>jeden</b></td><td>ten vektor</td></tr>
+<tr><td>některá neznámá bez schodu</td><td><b>nekonečně mnoho</b></td><td>x<sub>0</sub> + p·k, p ∈ ℝ</td></tr>
+</table>
+<p>Obraz má každý vektor vždycky přesně jeden.</p>
+
+<h2>5. Je zobrazení lineární?</h2>
+<p>V každé složce smí být jen číslo krát neznámá a součty. Přesně to říká definice: f(u + v) = f(u) + f(v) a f(αu) = α·f(u).</p>
+<table>
+<tr><th>předpis</th><th>lineární?</th></tr>
+<tr><td class="f">(x + y, 2x)</td><td><b>ano</b></td></tr>
+<tr><td class="f">(x + 1, y)</td><td>ne, je tam samotné číslo</td></tr>
+<tr><td class="f">(xy, x)</td><td>ne, neznámé se násobí</td></tr>
+<tr><td class="f">(x², y)</td><td>ne, je tam mocnina</td></tr>
+</table>
+
+<h2>6. Matice zobrazení</h2>
+<p>Když z předpisu opíšeš jen čísla, dostaneš <b>matici zobrazení</b>. Každá složka je jeden řádek:</p>
+<pre class="calc">(x₁ + 2x₂ − x₃,        1  2 −1
+ 2x₁ + x₂ + x₃)   →    2  1  1</pre>
+<p>Obraz je pak matice krát vektor (řádek krát sloupec) a vyjde totéž co dosazením.</p>
+<p>Máš místo předpisu obrazy jako v lekci 4 a chceš matici? Do jejích <b>sloupců</b> patří obrazy vektorů (1, 0, …), (0, 1, …) a tak dál. Pro A(1, 1) = (1, 0, 2) a A(1, −1) = (3, 2, 0):</p>
+<pre class="calc">(1, 0) = ½(1, 1) + ½(1, −1)
+A(1, 0) = ½(1, 0, 2) + ½(3, 2, 0)
+        = (2, 1, 1)
+
+(0, 1) = ½(1, 1) − ½(1, −1)
+A(0, 1) = ½(1, 0, 2) − ½(3, 2, 0)
+        = (−1, −1, 1)
+
+matice:   2 −1
+          1 −1
+          1  1</pre>
+
+<h2>7. Předpis s polynomem</h2>
+<p>Zápis f(p) = (p(0), p(1)) znamená: do polynomu dosaď 0, pak dosaď 1 a výsledky napiš vedle sebe. Pro p = x² + 3x − 1 je p(0) = −1 a p(1) = 1 + 3 − 1 = 3, tedy f(p) = (−1, 3).</p>
+<p>Vzory vektoru (1, 2): hledej ax² + bx + c. Dosazení 0 dá c = 1, dosazení 1 dá a + b + c = 2, tedy b = 1 − a. Číslo a si zvolíš: a = p. Vzory jsou px² + (1 − p)x + 1, například x + 1 nebo x² + 1.</p>
+
+
+<h2>Řešené příklady</h2>
+<p class="side">Nejdřív je zkus sám na papír, pak otevři řešení.</p>
+<div id="sol"></div>
+
+<h2>Kvíz</h2>
+<div id="q1"></div>
+
+<h2>Procvičování: nekonečné příklady</h2>
+<p class="side">Hodnoty se mění. Zlomky piš jako 3/5. Počítej na papír, jako na testu.</p>
+<h3>Obraz</h3>
+<div id="d1"></div>
+<h3>Všechny vzory</h3>
+<div id="d2"></div>
+
+<p class="side"><b>Zdroj:</b> cvičení 6–8 a neřešené příklady k procvičení z webu garanta předmětu (Lineární algebra pro program Informatika, VŠB-TUO, FEI).</p>
+</main>
+
+<script src="../assets/quiz.js?v=9"></script>
+<script src="../assets/la.js?v=9"></script>
+<script src="../assets/vec.js?v=9"></script>
+<script src="../assets/trenink.js?v=9"></script>
+<script>
+const K=LA.K;
+
+LA.solved("sol",[['Jeden vzor',K.fvz([[1,1,0],[0,1,1],[1,0,1]],[3,5,4])],['Žádný vzor',K.fvz([[1,1],[1,-1],[2,0]],[1,1,0])],['Nekonečně mnoho vzorů',K.fvz([[1,-1,0],[0,1,2]],[1,3])]]);
+Quiz.mount("q1",LA.mix([
+ {q:"f(x, y) = (2x − y, 3y). Kolik je f(1, −2)?",a:["(4, −6)","(0, −6)","(4, 6)"],ok:0,why:"2·1 − (−2) = 4 a 3·(−2) = −6."},
+ {q:"Které zobrazení je lineární?",a:["f(x, y) = (x − 3y, 0)","f(x, y) = (x + 2, y)","f(x, y) = (xy, y)"],ok:0,why:"Ve druhém je samotné číslo 2, ve třetím součin neznámých."},
+ {q:"Hledáš vzory vektoru (1, 5). Čísla 1 a 5 napíšeš:",a:["na pravou stranu rovnic","místo x a y do předpisu","do sloupců matice"],ok:0,why:"Dosazením bys našel obraz. Vzor je to, z čeho (1, 5) vypadne."},
+ {q:"Soustava pro vzor nemá řešení. Odpověď je:",a:["vektor nemá vzor","vzor je nulový vektor","spletl ses ve výpočtu"],ok:0,why:"Vzorů může být nula, jeden nebo nekonečně mnoho."},
+ {q:"f(x, y, z) = (x + z, 2y). Matice zobrazení má:",a:["2 řádky a 3 sloupce","3 řádky a 2 sloupce","3 řádky a 3 sloupce"],ok:0,why:"Řádek za každou složku výsledku, sloupec za každou neznámou: 1 0 1 a 0 2 0."}
+]));
+LA.mount("d1",LA.G.fob);
+LA.mount("d2",LA.G.fvz);
+</script>
+</body>
+</html>

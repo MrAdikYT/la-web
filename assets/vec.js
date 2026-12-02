@@ -216,5 +216,5 @@
   function solved(id,list){
     document.getElementById(id).innerHTML=list.map(([t,k])=>`<div class="sol"><div class="sn">${t}</div><div class="sq">${k.q}</div><details><summary>Ukázat řešení</summary><div class="ss">${k.sol}</div></details></div>`).join('');
   }
-  Object.assign(LA,{K,solved,vecs:{rank,nulls,solve,vs,ps,lc}});
+  Object.assign(LA,{K,solved,vecs:{rank,nulls,solve,vs,ps,lc,back,toF,T,cs,ex,al,UP,judgeBasis,indep,nullsRaw,near,rv,r,rnz,pick,ints}});
 })();

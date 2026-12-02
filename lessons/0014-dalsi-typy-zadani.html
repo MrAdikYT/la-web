@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Determinant, parametr a jiné zápisy</title>
+<link rel="stylesheet" href="../assets/course.css?v=9">
+<style>
+pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;line-height:1.55;font-size:.92rem;overflow-x:auto}
+.ex{overflow-x:auto}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/la-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">← Menu</a> · <a href="0013-zobrazeni-predpisem.html">← Zobrazení předpisem</a> · <a href="0015-trenink.html">Trénink před testem →</a> · <a href="../reference/tahak-2.html">Tahák</a></nav>
+
+<header class="lesson">
+<div class="kicker">LA · test 2 · navíc k oblastem 1 až 3</div>
+<h1>Determinant, parametr a jiné zápisy</h1>
+<p class="lede">Stejné úlohy v jiném převleku: písmeno v zadání, matice místo vektorů, podprostor popsaný tvarem. A jedna zkratka, kterou si výsledek ověříš.</p>
+</header>
+<p class="side">Nerozumíš některému slovu? <a href="0011-vektory-od-nuly.html#slovnicek">Slovníček</a>. Nejde ti počítání s maticí? <a href="0012-soustavy-od-nuly.html">Rovnice a eliminace od nuly</a>.</p>
+
+<h2>1. Determinant: rychlá kontrola závislosti</h2>
+<p>Determinant je jedno číslo spočítané ze čtvercové tabulky. Pro 2×2 vynásob šikmo dolů a odečti šikmo nahoru:</p>
+<pre class="calc">1 2
+3 4     det = 1·4 − 2·3 = −2</pre>
+<p>Pro 3×3 opiš první dva sloupce ještě jednou vpravo a násob po trojicích. Vektory (1, 2, 0), (0, 1, 1), (1, 0, 1):</p>
+<pre class="calc">1 2 0 | 1 2
+0 1 1 | 0 1
+1 0 1 | 1 0
+
+šikmo dolů ↘
+1·1·1 + 2·1·1 + 0·0·0 = 3
+šikmo nahoru ↗
+0·1·1 + 1·1·0 + 2·0·1 = 0
+
+det = 3 − 0 = 3</pre>
+<div class="box rule"><b>det ≠ 0</b> → vektory jsou nezávislé (a tři v ℝ<sup>3</sup> jsou tedy báze).<br><b>det = 0</b> → vektory jsou závislé.</div>
+<p>Jde to jen se čtvercovou tabulkou: 2 vektory v ℝ<sup>2</sup>, 3 v ℝ<sup>3</sup>. Pokud jste determinant na hodinách nebrali, na testu počítej eliminací a tímhle si výsledek jen ověř.</p>
+
+<h2>2. Písmeno v zadání závislosti</h2>
+<p>„Pro jaké a jsou (1, 1, 1), (1, 2, 3), (1, 3, a) závislé?“ Spočítej determinant, písmeno v něm nech, a polož ho rovný nule:</p>
+<pre class="calc">dolů:    1·2·a + 1·3·1 + 1·1·3
+         = 2a + 6
+nahoru:  1·2·1 + 1·3·3 + 1·1·a
+         = 11 + a
+
+det = 2a + 6 − (11 + a) = a − 5
+a − 5 = 0  →  a = 5</pre>
+<p>Závislé jsou jen pro a = 5. Pro všechna ostatní a jsou nezávislé.</p>
+
+<h2>3. Písmeno v zadání kombinace</h2>
+<p>„Pro jaké p je x = (1, 2, p) lineární kombinací u = (1, 1, 1) a v = (1, 2, 3)?“ Eliminuj jako vždy, písmeno se veze s sebou:</p>
+<pre class="calc">1 1 | 1
+1 2 | 2        r₂ − r₁
+1 3 | p        r₃ − r₁
+
+1 1 | 1
+0 1 | 1
+0 2 | p − 1    r₃ − 2r₂
+
+1 1 | 1
+0 1 | 1
+0 0 | p − 3</pre>
+<p>Poslední řádek říká 0 = p − 3. Platí to <b>jen pro p = 3</b>. Pak α<sub>2</sub> = 1, α<sub>1</sub> = 0, tedy x = v. Pro jiné p řešení není.</p>
+
+<h2>4. Když jde cíl složit víc způsoby</h2>
+<p>u = (1, 0), v = (0, 1), w = (1, 1) a cíl (2, 3). Tři neznámé, dvě rovnice: α<sub>3</sub> = p, α<sub>2</sub> = 3 − p, α<sub>1</sub> = 2 − p. Pro p = 0 je to 2u + 3v, pro p = 2 je to v + 2w. Obojí je správně.</p>
+<ul>
+<li>Zadání „vyjádřete jako lineární kombinaci“: stačí jedno vyjádření, zvol p = 0.</li>
+<li>Zadání „všechna vyjádření“: napiš je s p.</li>
+</ul>
+
+<h2>5. Matice jako vektory</h2>
+<p>Matici 2×2 přepiš po řádcích na čtyři čísla a počítej jako s vektorem z ℝ<sup>4</sup>:</p>
+<pre class="calc"> 1 2
+−3 0    →   (1, 2, −3, 0)</pre>
+<p>Proto má prostor matic 2×2 dimenzi 4. Na konci výsledek přepiš zpátky do matice.</p>
+
+<h2>6. Souřadnice v bázi</h2>
+<p>„Najděte souřadnice v = (2, 4, 3) v bázi b<sub>1</sub> = (1, 2, 0), b<sub>2</sub> = (0, 1, 1), b<sub>3</sub> = (1, 0, 1)“ je jen jiné jméno pro lineární kombinaci. Souřadnice jsou koeficienty. Vyjde v = 1b<sub>1</sub> + 2b<sub>2</sub> + 1b<sub>3</sub>, souřadnice jsou (1, 2, 1).</p>
+
+<h2>7. Podprostor popsaný tvarem</h2>
+<p>W = {(a + b, a, b, a − b) : a, b ∈ ℝ} čti „všechny vektory, které vypadají takhle, když za a, b dosadíš cokoli“. Je to napůl hotový postup B, parametry už někdo zvolil. Stačí rozdělit podle písmen:</p>
+<pre class="calc">(a + b, a, b, a − b)
+  = a·(1, 1, 0, 1)
+  + b·(1, 0, 1, −1)</pre>
+<p>Jeden není násobkem druhého, jsou nezávislé. Báze je (1, 1, 0, 1) a (1, 0, 1, −1), dim W = 2.</p>
+<div class="box trap"><b>Kontrola je nutná.</b> U {(a + 2b, 2a + 4b)} vyjde (1, 2) a (2, 4). Druhý je dvojnásobek prvního, báze je jen (1, 2) a dimenze 1.</div>
+
+<h2>8. Slova, která potkáš v jiných materiálech</h2>
+<table>
+<tr><th>jinde píšou</th><th>tady</th></tr>
+<tr><td>LN, LZ, LK</td><td>lineárně nezávislé, lineárně závislé, lineární kombinace</td></tr>
+<tr><td>L(u, v) nebo span</td><td>⟨u, v⟩, všechno, co jde namíchat</td></tr>
+<tr><td>GEM</td><td>Gaussova eliminace</td></tr>
+<tr><td>pivot</td><td>schod, první nenulové číslo řádku</td></tr>
+<tr><td>hodnost h(A)</td><td>počet nenulových řádků po eliminaci</td></tr>
+<tr><td>parametry s, t</td><td>p, q</td></tr>
+<tr><td>spor</td><td>řádek 0 = nenulové číslo, řešení není</td></tr>
+</table>
+
+
+<h2>Řešené příklady</h2>
+<p class="side">Nejdřív je zkus sám na papír, pak otevři řešení.</p>
+<div id="sol"></div>
+
+<h2>Kvíz</h2>
+<div id="q1"></div>
+
+<h2>Procvičování: nekonečné příklady</h2>
+<p class="side">Hodnoty se mění. Zlomky piš jako 3/5. Počítej na papír, jako na testu.</p>
+<h3>Determinant 3×3</h3>
+<div id="d1"></div>
+<h3>Pro jaké a jsou závislé?</h3>
+<div id="d2"></div>
+<h3>Pro jaké p je to kombinace?</h3>
+<div id="d3"></div>
+<h3>Podprostor popsaný tvarem</h3>
+<div id="d4"></div>
+
+<p class="side"><b>Zdroj:</b> cvičení 6–8 a neřešené příklady k procvičení z webu garanta předmětu (Lineární algebra pro program Informatika, VŠB-TUO, FEI).</p>
+</main>
+
+<script src="../assets/quiz.js?v=9"></script>
+<script src="../assets/la.js?v=9"></script>
+<script src="../assets/vec.js?v=9"></script>
+<script src="../assets/trenink.js?v=9"></script>
+<script>
+const K=LA.K;
+
+LA.solved("sol",[['Determinantem, jestli je to báze',K.det([[1,1,0],[1,0,1],[0,1,1]])],['Písmeno v kombinaci',K.lkPar([[1,0,1],[0,1,1]],[2,2,4],1)],['Podprostor popsaný tvarem',K.tvar([[1,1,0,1],[1,0,1,-1]])]]);
+Quiz.mount("q1",LA.mix([
+ {q:"Determinant tří vektorů z ℝ<sup>3</sup> je −7. Vektory jsou:",a:["nezávislé a tvoří bázi","závislé","nezávislé, ale bázi netvoří"],ok:0,why:"Rozhoduje jen, jestli je to nula. Znaménko nehraje roli."},
+ {q:"Máš 3 vektory v ℝ<sup>4</sup>. Determinant:",a:["použít nejde","použiješ rovnou","vyjde vždy nula"],ok:0,why:"Tabulka 3×4 není čtvercová, zbývá eliminace."},
+ {q:"Determinant vyšel 2a − 6. Vektory jsou závislé pro:",a:["a = 3","a = 6","a ≠ 3"],ok:0,why:"2a − 6 = 0 dá a = 3."},
+ {q:"(a, 2a, b) rozdělené podle písmen je:",a:["a·(1, 2, 0) + b·(0, 0, 1)","a·(1, 2) + b·(1)","(1, 2, 1)"],ok:0,why:"Kde písmeno není, je nula."},
+ {q:"Dimenze prostoru matic 2×2 je:",a:["4","2","3"],ok:0,why:"Matice má čtyři čísla, chová se jako ℝ<sup>4</sup>."}
+]));
+LA.mount("d1",LA.G.det3);
+LA.mount("d2",LA.G.detPar);
+LA.mount("d3",LA.G.lkPar);
+LA.mount("d4",LA.G.tvar);
+</script>
+</body>
+</html>

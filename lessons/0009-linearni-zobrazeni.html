@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lineární zobrazení: obraz a vzor</title>
-<link rel="stylesheet" href="../assets/course.css?v=8">
+<link rel="stylesheet" href="../assets/course.css?v=9">
 <style>
 pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;line-height:1.55;font-size:.92rem;overflow-x:auto}
 .ex{overflow-x:auto}
@@ -13,7 +13,7 @@ pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--l
 <body>
 <nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/la-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
 <main>
-<nav class="crumbs"><a href="../index.html">← Menu</a> · <a href="0008-baze-podprostoru.html">← Báze podprostoru</a> · <a href="0010-cvicny-test-2.html">Cvičný test 2 →</a> · <a href="../reference/tahak-2.html">Tahák</a></nav>
+<nav class="crumbs"><a href="../index.html">← Menu</a> · <a href="0008-baze-podprostoru.html">← Báze podprostoru</a> · <a href="0013-zobrazeni-predpisem.html">Zobrazení předpisem →</a> · <a href="../reference/tahak-2.html">Tahák</a></nav>
 
 <header class="lesson">
 <div class="kicker">LA · test 2 · oblast 4 (4 body)</div>
@@ -69,6 +69,20 @@ x = (5, 5, 1) + p·(2, 3, 1),  p ∈ ℝ</pre>
 <div class="box trap"><b>Nejčastější chyba</b> je prohodit, co patří do matice. Pomůcka: zadaný balíček skládej z balíčků, zadanou cenu skládej z cen.</div>
 <p><b>U polynomů</b> vypiš čísla před x², x a číslo bez x. Když hledáš vzor, výsledek na konci přepiš zpátky na polynom: (5, 5, 1) je 5x² + 5x + 1.</p>
 
+<h2>Spočítej to se mnou</h2>
+<p class="side">Jeden příklad rozdělený na kroky. Každý se hned zkontroluje, další se ukáže až po něm. Když nevíš, klikni na „Nevím, ukaž“.</p>
+<h3>Hledáš obraz</h3>
+<div id="g1"></div>
+<h3>Hledáš vzor</h3>
+<div id="g2"></div>
+
+<h2>Vzpomeň si</h2>
+<p class="side">Odpověz nahlas nebo na papír a teprve pak otevři. Co si vybavíš sám, to si budeš pamatovat i zítra.</p>
+<details class="recall"><summary>Co je obraz a co vzor?</summary><p>Vzor do zobrazení vkládám, obraz z něj vypadne.</p></details>
+<details class="recall"><summary>Hledám obraz. Co bude ve sloupcích matice?</summary><p>Vzory, tedy vektory v závorkách za A.</p></details>
+<details class="recall"><summary>Hledám vzor. Co bude ve sloupcích?</summary><p>Obrazy, tedy vektory za rovnítkem.</p></details>
+<details class="recall"><summary>Mám α. Co s nimi?</summary><p>Stejná čísla použiju na tu druhou skupinu vektorů.</p></details>
+
 <h2>Řešené příklady ze sbírky</h2>
 <p class="side">Úlohy na testu mají být typově podobné právě těmto. Nejdřív je zkus sám na papír, pak otevři řešení.</p>
 <div id="sol"></div>
@@ -88,11 +102,14 @@ x = (5, 5, 1) + p·(2, 3, 1),  p ∈ ℝ</pre>
 <p class="side"><b>Zdroj:</b> cvičení 6–8 a neřešené příklady k procvičení z webu garanta předmětu (Lineární algebra pro program Informatika, VŠB-TUO, FEI).</p>
 </main>
 
-<script src="../assets/quiz.js?v=8"></script>
-<script src="../assets/la.js?v=8"></script>
-<script src="../assets/vec.js?v=8"></script>
+<script src="../assets/quiz.js?v=9"></script>
+<script src="../assets/la.js?v=9"></script>
+<script src="../assets/vec.js?v=9"></script>
+<script src="../assets/trenink.js?v=9"></script>
 <script>
 const K=LA.K;
+LA.guide("g1",LA.W.obraz);
+LA.guide("g2",LA.W.vzor);
 LA.solved("sol",[
  ['Sbírka, téma 8, příklad 4',K.map({B:[[1,-1],[-1,-1]],I:[[2,3],[1,2]],u:[5,1]})],
  ['Sbírka, téma 8, příklad 6a',K.map({B:[[1,2,0],[1,1,1],[-1,3,-1]],I:[[2,3],[0,1],[1,4]],u:[6,1,-7]})],

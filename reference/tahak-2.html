@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tahák k testu 2</title>
-<link rel="stylesheet" href="../assets/course.css?v=8">
+<link rel="stylesheet" href="../assets/course.css?v=9">
 <style>
 pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;line-height:1.55;font-size:.92rem;overflow-x:auto}
 .ex{overflow-x:auto}
@@ -32,10 +32,23 @@ pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--l
 <tr><td>vzor x, A(x) = w</td><td>obrazy ve sloupcích, vpravo w</td><td>koeficienty přenes na vzory; parametr → x<sub>0</sub> + p·k</td></tr>
 </table>
 
+<h2>Další podoby zadání</h2>
+<table>
+<tr><th>zadání</th><th>co udělat</th></tr>
+<tr><td>předpis f(x, y, …), obraz</td><td>dosadit</td></tr>
+<tr><td>předpis, vzor vektoru w</td><td>složky předpisu = složky w, řešit soustavu; vzorů je 0, 1 nebo nekonečně mnoho</td></tr>
+<tr><td>{(a + b, a, b) : a, b ∈ ℝ}</td><td>rozdělit na a·(…) + b·(…), ověřit nezávislost</td></tr>
+<tr><td>souřadnice v bázi</td><td>lineární kombinace, souřadnice = koeficienty</td></tr>
+<tr><td>pro jaké a jsou závislé</td><td>determinant = 0</td></tr>
+<tr><td>pro jaké p je to kombinace</td><td>poslední řádek po eliminaci musí být 0 = 0</td></tr>
+<tr><td>matice 2×2</td><td>přepsat po řádcích na 4 čísla</td></tr>
+</table>
+
 <h2>Vzorce a fakta</h2>
 <table>
 <tr><td>nezávislost</td><td class="fb">α<sub>1</sub>v<sub>1</sub> + … + α<sub>k</sub>v<sub>k</sub> = o jen pro α<sub>1</sub> = … = α<sub>k</sub> = 0</td></tr>
-<tr><td>dimenze</td><td class="fb">dim ℝ<sup>n</sup> = n,  dim P<sub>2</sub> = 3,  dim P<sub>3</sub> = 4</td></tr>
+<tr><td>dimenze</td><td class="fb">dim ℝ<sup>n</sup> = n,  dim P<sub>2</sub> = 3,  dim P<sub>3</sub> = 4,  matice 2×2: 4</td></tr>
+<tr><td>determinant</td><td class="fb">2×2: ad − bc;  3×3: aei + bfg + cdh − ceg − afh − bdi;  det ≠ 0 ↔ nezávislé</td></tr>
 <tr><td>rychle závislé</td><td>víc než n vektorů v ℝ<sup>n</sup>, nulový vektor, jeden je násobkem druhého</td></tr>
 <tr><td>polynomy</td><td class="fb">ax² + bx + c ↔ (a, b, c), chybějící mocnina = 0</td></tr>
 <tr><td>linearita</td><td class="fb">A(u + v) = A(u) + A(v),  A(αu) = α·A(u),  A(o) = o</td></tr>
