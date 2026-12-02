@@ -130,7 +130,7 @@
         else{S.m=mine.V.map(whole);S.o=mine.c.o;
           out=mine.c.tr?'Vektory máš v řádcích. Na zjištění závislosti to funguje stejně.':S.o.some((x,i)=>x!==i)?`Sloupce máš v pořadí ${S.o.map(i=>nm[i]).join(', ')}. Nevadí to, počítá se dál s tvou maticí. Jen si pamatuj, který sloupec patří komu.`:'';}
         out+=tail(S);return out;}};};
-  const named=(S,an,nm)=>an.map((a,i)=>S.o.some((x,q)=>x!==q)?`${a} (u ${nm[i]})`:a);
+  const named=(S,an,nm)=>an.map((a,i)=>S.o.some((x,q)=>x!==q)?`${a} (vektor ${nm[i]})`:a);
   const bk=(S,an,c,Z,pn)=>back(gS(S),S.o.map(i=>an[i]),S.o.map(i=>c[i]),Z&&Z.map(z=>S.o.map(i=>z[i])),pn);
   /* postupné vydávání kroků */
   function run(t){
