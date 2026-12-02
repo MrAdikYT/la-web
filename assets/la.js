@@ -150,7 +150,7 @@
         if(p.mat)p.mat.forEach((row,i)=>row.forEach((x,j)=>{const inp=root.querySelector(`#${id}-${pi}-${i}-${j}`);const v=num(inp.value);const ok=J?J[i][j]:!isNaN(v)&&Math.abs(v-val(x))<1e-9;inp.classList.toggle('ok',ok);inp.classList.toggle('bad',!ok);all++;if(ok)okN++;}));
         else if(p.vec){const R=[...Array(p.vec.rows)].map((_,i)=>[...Array(p.vec.n)].map((_,j)=>root.querySelector(`#${id}-${pi}-${i}-${j}`)));
           const V=R.map(row=>row.every(x=>!x.value.trim())?null:row.map(x=>num(x.value)));
-          p.judge(V).forEach((ok,i)=>{R[i].forEach(x=>{x.classList.toggle('ok',ok===true);x.classList.toggle('bad',ok===false);});if(ok!==null){all++;if(ok)okN++;}});}
+          p.judge(V).forEach((res,i)=>{const c=Array.isArray(res)?res:null,ok=c?c.every(Boolean):res;R[i].forEach((x,j)=>{const t=c?c[j]:ok;x.classList.toggle('ok',t===true);x.classList.toggle('bad',t===false);});if(ok!==null){all++;if(ok)okN++;}});}
         else p.fields.forEach((f,fi)=>{const inp=root.querySelector(`#${id}-${pi}-f${fi}`);const ok=f.check(inp.value,p.fields.map((_,k)=>root.querySelector(`#${id}-${pi}-f${k}`).value));inp.classList.toggle('ok',ok);inp.classList.toggle('bad',!ok);all++;if(ok)okN++;});});
       const win=okN===all;
       if(!opt.exam){if(!checked){tries++;if(win)good++;checked=true;}root.querySelector('.dc').textContent=cnt();}

@@ -1,6 +1,6 @@
 (function(){
   const {F,fs,gauss,showSteps,eqs,num,M,mount,fromNum,sameLin,K,G}=LA;
-  const {rank,solve,vs,lc,back,toF,T,cs,ex,al,UP,judgeBasis,indep,nullsRaw,near,rv,r,rnz,pick,ints}=LA.vecs;
+  const {rank,solve,vs,lc,back,toF,T,cs,ex,al,UP,judgeBasis,indep,nullsRaw,near,cells,rv,r,rnz,pick,ints}=LA.vecs;
   const xn=n=>n===2?['x','y']:[...Array(n)].map((_,i)=>`x<sub>${i+1}</sub>`);
   const n2=x=>fs(fromNum(x)),par=x=>typeof x==='string'?x:x<0?`(${n2(x)})`:n2(x);
   const small=(A,m)=>A.every(w=>w.every(x=>near(x,Math.round(x))&&Math.abs(x)<=m));
@@ -44,7 +44,7 @@
   const fdef=S=>{const x=xn(S[0].length);return `f(${x.join(', ')}) = (${S.map(w=>cs(w,x).replace(/^o$/,'0')).join(', ')})`;};
   K.fob=(S,u)=>{
     const x=xn(u.length),y=ap(S,u);
-    return {q:`Je dáno lineární zobrazení ${fdef(S)}. Určete obraz vektoru ${vs(u)}.`,parts:[{label:'obraz:',vec:{n:S.length,rows:1,names:['']},judge:V=>[!!V[0]&&V[0].every((a,j)=>near(a,y[j]))]}],
+    return {q:`Je dáno lineární zobrazení ${fdef(S)}. Určete obraz vektoru ${vs(u)}.`,parts:[{label:'obraz:',vec:{n:S.length,rows:1,names:['']},judge:V=>[cells(V[0],y)]}],
       sol:`Dosaď ${x.map((s,i)=>`${s} = ${n2(u[i])}`).join(', ')}. Záporná čísla dávej do závorek:<br>${S.map((w,i)=>`${i+1}. složka: ${w.map((a,j)=>a?`${par(a)}·${par(u[j])}`:'').filter(Boolean).join(' + ')||'0'} = ${n2(y[i])}`).join('<br>')}<br>f${vs(u)} = <b>${vs(y)}</b>`};
   };
   K.fvz=(S,w)=>{
@@ -94,11 +94,16 @@
     let mine=null,out;
     const put=(m,i,v)=>m.map((w,q)=>q===i?v:w);
     const fits=v=>!!v&&!v.some(isNaN)&&v.slice(0,c+1).every(x=>near(x,0))&&rank(cur.concat([v]))===rk;
+    /* u špatného řádku označ jen políčka, která nesedí (řádek může být i násobkem) */
+    const marks=(v,w)=>{if(!v)return false;
+      let best=cells(v,w),bn=best.filter(Boolean).length;
+      v.forEach((x,j)=>{if(near(w[j],0)||near(x,0)||isNaN(x))return;const c=cells(v,w.map(y=>y*x/w[j])),n=c.filter(Boolean).length;if(n>bn){best=c;bn=n;}});
+      return bn===v.length?false:best;};
     const judge=V=>{
       const ok=V.map(fits);
       if(ok.every(Boolean)&&rank(ch.reduce((m,i,q)=>put(m,i,V[q]),cur))===rk){mine=V;return ok;}
       let m=cur;
-      return V.map((v,q)=>{if(!ok[q])return false;const t=put(m,ch[q],v);if(rank(t)<rk)return false;m=t;return true;});};
+      return V.map((v,q)=>{if(!ok[q])return marks(v,R[q]);const t=put(m,ch[q],v);if(rank(t)<rk)return false;m=t;return true;});};
     return {el:true,t:`Eliminace. ${sw.length?`Nejdřív prohoď řádky: ${sw.join(', ')}. `:''}Z matice<br>${mx(cur,S.aug)}<br>spočítej nov${ch.length>1?'é řádky':'ý řádek'}:<br>${s.op}`,
       parts:[{vec:{n:R[0].length,rows:R.length,names:ch.map(i=>`r<sub>${i+1}</sub>`)},judge}],
       sol:win=>{if(out)return out;
@@ -186,7 +191,7 @@
       {t:`Z čeho budeš skládat vektor ${vs(u)}?`,parts:[FL([sel('z',co,'v')])],sol:'Hledáš obraz, takže zadaný vektor je vzor a skládá se ze vzorů.'},
       mat(A,`Vzory do sloupců, ${vs(u)} do posledního sloupce:`,B.map(vs)),EL,
       S=>({t:'Dopočítej α odspodu:',parts:[FL(named(S,an,B.map(vs)).map((a,i)=>val(a+' =',c[i])))],sol:bk(S,an,c)}),
-      {t:`Stejná čísla použij na <b>obrazy</b>: ${c.map((t,i)=>`${par(t)}·${vs(I[i])}`).join(' + ')} =`,parts:[{vec:{n:2,rows:1,names:['']},judge:V=>[!!V[0]&&V[0].every((x,j)=>near(x,y[j]))]}],sol:vs(y)}],
+      {t:`Stejná čísla použij na <b>obrazy</b>: ${c.map((t,i)=>`${par(t)}·${vs(I[i])}`).join(' + ')} =`,parts:[{vec:{n:2,rows:1,names:['']},judge:V=>[cells(V[0],y)]}],sol:vs(y)}],
       end:`Na test napiš: „A${vs(u)} = ${vs(y)}“.`};}};
 
   W.vzor=()=>{for(;;){

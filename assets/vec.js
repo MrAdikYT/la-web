@@ -9,6 +9,7 @@
   const n2=x=>fs(fromNum(x));
   const al=i=>`α<sub>${i+1}</sub>`;
   const near=(a,b)=>Math.abs(a-b)<1e-7;
+  const cells=(v,y)=>!!v&&v.map((x,j)=>near(x,y[j]));
 
   /* ---------- zápis ---------- */
   const vs=v=>'('+v.map(n2).join(', ')+')';
@@ -135,7 +136,7 @@
     if(u){
       const c=solve(B,u),y=ap(u),Ab=T(toF(B)),bb=u.map(fromNum),g=gauss(Ab.map((x,i)=>x.concat([bb[i]])),1);
       q+=`<br>${two?'a) ':''}Určete obraz ${poly?'polynomu':'vektoru'} ${f(u)}.`;
-      parts.push({label:`${two?'a) ':''}obraz:`,vec:{n:m,rows:1,names:['']},judge:V=>[!!V[0]&&V[0].every((x,j)=>near(x,y[j]))]});
+      parts.push({label:`${two?'a) ':''}obraz:`,vec:{n:m,rows:1,names:['']},judge:V=>[cells(V[0],y)]});
       sol+=`${two?'<b>a) Obraz.</b> ':''}Vyjádři ${f(u)} jako lineární kombinaci ${poly?'polynomů':'vektorů'}, jejichž obrazy znáš:${eqs(Ab,bb,an)}${showSteps(g.steps,1)}${UP}${back(g,an,c)}Se stejnými čísly α sečti obrazy:<br>${Af(u)} = ${c.map((x,i)=>`${par(x)}·${vs(I[i])}`).join(' + ')} = <b>${vs(y)}</b>.<br>`;}
     if(w){
       const Iw=T(toF(I)),bw=w.map(fromNum),g=gauss(Iw.map((x,i)=>x.concat([bw[i]])),1),a0=solve(I,w),x0=lc(a0,B),N=nullsRaw(T(I)),ker=N.map(a=>lc(a,B));
@@ -200,10 +201,10 @@
 
   /* rozcvička k základům */
   G.zKomb=()=>{const n=pick([2,3,3]),u=rv(n,5),v=rv(n,5),a=rnz(-3,4),b=rnz(-3,4),y=lc([a,b],[u,v]),m=(k,w)=>vs(w.map(x=>k*x+0));
-    return {q:`u = ${vs(u)}, v = ${vs(v)}. Spočítej ${cs([a,b],['u','v'])}.`,parts:[{label:'výsledek:',vec:{n,rows:1,names:['']},judge:V=>[!!V[0]&&V[0].every((x,j)=>near(x,y[j]))]}],
+    return {q:`u = ${vs(u)}, v = ${vs(v)}. Spočítej ${cs([a,b],['u','v'])}.`,parts:[{label:'výsledek:',vec:{n,rows:1,names:['']},judge:V=>[cells(V[0],y)]}],
       sol:`Nejdřív každý vektor vynásob jeho číslem:<br>${n2(a)} krát ${vs(u)} = ${m(a,u)}<br>${n2(b)} krát ${vs(v)} = ${m(b,v)}<br>Pak sečti první čísla, druhá čísla${n>2?', třetí čísla':''}:<br>${m(a,u)} + ${m(b,v)} = <b>${vs(y)}</b>`};};
   G.zPoly=()=>{let c;do{c=rv(3,6);if(Math.random()<.5)c[r(0,2)]=0;}while(c.filter(x=>x).length<2);
-    return {q:`Zapiš polynom ${ps(c)} jako trojici čísel v pořadí x², x, číslo bez x.`,parts:[{vec:{n:3,rows:1,names:[''],heads:heads(3)},judge:V=>[!!V[0]&&V[0].every((x,j)=>near(x,c[j]))]}],
+    return {q:`Zapiš polynom ${ps(c)} jako trojici čísel v pořadí x², x, číslo bez x.`,parts:[{vec:{n:3,rows:1,names:[''],heads:heads(3)},judge:V=>[cells(V[0],c)]}],
       sol:`Před x² je ${n2(c[0])}, před x je ${n2(c[1])}, bez x je ${n2(c[2])}. ${c.includes(0)?'Co v polynomu chybí, má nulu. ':''}Výsledek: <b>${vs(c)}</b>`};};
   G.zBal=()=>{for(;;){const u=[r(1,4),r(0,4)],v=[r(0,4),r(1,4)],c=[r(1,4),r(1,4)];if(rank([u,v])<2)continue;const t=lc(c,[u,v]),A=toF(T([u,v])),g=gauss(A.map((w,i)=>w.concat([F(t[i])])),1),an=[al(0),al(1)];
     return {q:`Balíček u = ${vs(u)} a balíček v = ${vs(v)}, čísla znamenají (bonbony, lízátka). Kolik kterých balíčků dá dohromady ${vs(t)}?`,
@@ -216,5 +217,5 @@
   function solved(id,list){
     document.getElementById(id).innerHTML=list.map(([t,k])=>`<div class="sol"><div class="sn">${t}</div><div class="sq">${k.q}</div><details><summary>Ukázat řešení</summary><div class="ss">${k.sol}</div></details></div>`).join('');
   }
-  Object.assign(LA,{K,solved,vecs:{rank,nulls,solve,vs,ps,lc,back,toF,T,cs,ex,al,UP,judgeBasis,indep,nullsRaw,near,rv,r,rnz,pick,ints}});
+  Object.assign(LA,{K,solved,vecs:{rank,nulls,solve,vs,ps,lc,back,toF,T,cs,ex,al,UP,judgeBasis,indep,nullsRaw,near,cells,rv,r,rnz,pick,ints}});
 })();
