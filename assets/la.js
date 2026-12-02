@@ -90,7 +90,7 @@
   const sb=i=>'r<sub>'+(i+1)+'</sub>';
   function gauss(Ain,aug,jordan){
     let W=Ain.map(row=>row.map(x=>x.n/x.d));const m=W.length,n=W[0].length-(aug||0);const steps=[{m:W.map(r=>r.slice()),op:''}];
-    const norm=row=>{const g=row.reduce((s,x)=>gcd(s,x),0)||1;let sgn=1;const lead=row.find(x=>x!==0);if(lead<0)sgn=-1;return (g>1||sgn<0)?row.map(x=>x/g*sgn):row;};
+    const norm=row=>{const g=row.reduce((s,x)=>gcd(s,x),0)||1;return row.map(x=>x/g+0);};
     let rr=0;const piv=[];
     for(let c=0;c<n&&rr<m;c++){
       let p=-1,best=Infinity;for(let i=rr;i<m;i++)if(W[i][c]!==0&&Math.abs(W[i][c])<best){best=Math.abs(W[i][c]);p=i;}
@@ -98,17 +98,17 @@
       if(p!==rr){[W[rr],W[p]]=[W[p],W[rr]];steps.push({m:W.map(r=>r.slice()),op:`${sb(rr)} ↔ ${sb(p)}`});}
       const ops=[];
       for(let i=(jordan?0:rr+1);i<m;i++){if(i===rr||W[i][c]===0)continue;
-        const a=W[rr][c],b=W[i][c],g=gcd(a,b),ka=a/g,kb=b/g;
+        const a=W[rr][c],b=W[i][c],g=gcd(a,b)*(a<0?-1:1),ka=a/g,kb=b/g;
         W[i]=W[i].map((x,j)=>ka*x-kb*W[rr][j]);
         const before=W[i].find(x=>x!==0);W[i]=norm(W[i]);const after=W[i].find(x=>x!==0);const fct=before&&after?before/after:1;
         const term=(c,nm,first)=>{const a=Math.abs(c),k=(a===1?'':a)+nm;return first?(c<0?'−':'')+k:(c<0?' − ':' + ')+k;};
-        const s_=fct<0?-1:1,body=s_>0?term(ka,sb(i),true)+term(-kb,sb(rr)):term(kb,sb(rr),true)+term(-ka,sb(i)),d_=Math.abs(fct);
+        const body=term(ka,sb(i),true)+term(-kb,sb(rr)),d_=Math.abs(fct);
         ops.push(`${sb(i)}: ${d_===1?body:`(${body}) : ${d_}`}`);}
       if(ops.length)steps.push({m:W.map(r=>r.slice()),op:ops.join('<br>')});
       piv.push(c);rr++;
     }
-    if(jordan){const ops=[];for(let i=0;i<piv.length;i++){const d=W[i][piv[i]];if(d!==1){ops.push(`${sb(i)} : ${d}`);}}
-      if(ops.length){W=W.map((row,i)=>i<piv.length?row.map(x=>x/W[i][piv[i]]):row);steps.push({m:W.map(r=>r.map(x=>x)),op:ops.join('<br>')});}}
+    if(jordan){const ops=[];for(let i=0;i<piv.length;i++){const d=W[i][piv[i]];if(d!==1){ops.push(`${sb(i)} : ${d<0?`(−${-d})`:d}`);}}
+      if(ops.length){W=W.map((row,i)=>i<piv.length?row.map(x=>x/W[i][piv[i]]+0):row);steps.push({m:W.map(r=>r.map(x=>x)),op:ops.join('<br>')});}}
     return {steps,piv,W};
   }
   function showSteps(st,aug){
@@ -146,16 +146,18 @@
     const cnt=()=>`Správně ${good} z ${tries} příkladů. Hodnoty se pokaždé mění. Zlomky piš jako 3/5.`;
     function check(silent){let okN=0,all=0;
       task.parts.forEach((p,pi)=>{
-        if(p.mat)p.mat.forEach((row,i)=>row.forEach((x,j)=>{const inp=root.querySelector(`#${id}-${pi}-${i}-${j}`);const v=num(inp.value);const ok=!isNaN(v)&&Math.abs(v-val(x))<1e-9;inp.classList.toggle('ok',ok);inp.classList.toggle('bad',!ok);all++;if(ok)okN++;}));
+        const J=p.mat&&p.judge?p.judge(p.mat.map((row,i)=>row.map((_,j)=>num(root.querySelector(`#${id}-${pi}-${i}-${j}`).value)))):null;
+        if(p.mat)p.mat.forEach((row,i)=>row.forEach((x,j)=>{const inp=root.querySelector(`#${id}-${pi}-${i}-${j}`);const v=num(inp.value);const ok=J?J[i][j]:!isNaN(v)&&Math.abs(v-val(x))<1e-9;inp.classList.toggle('ok',ok);inp.classList.toggle('bad',!ok);all++;if(ok)okN++;}));
         else if(p.vec){const R=[...Array(p.vec.rows)].map((_,i)=>[...Array(p.vec.n)].map((_,j)=>root.querySelector(`#${id}-${pi}-${i}-${j}`)));
           const V=R.map(row=>row.every(x=>!x.value.trim())?null:row.map(x=>num(x.value)));
           p.judge(V).forEach((ok,i)=>{R[i].forEach(x=>{x.classList.toggle('ok',ok===true);x.classList.toggle('bad',ok===false);});if(ok!==null){all++;if(ok)okN++;}});}
         else p.fields.forEach((f,fi)=>{const inp=root.querySelector(`#${id}-${pi}-f${fi}`);const ok=f.check(inp.value,p.fields.map((_,k)=>root.querySelector(`#${id}-${pi}-f${k}`).value));inp.classList.toggle('ok',ok);inp.classList.toggle('bad',!ok);all++;if(ok)okN++;});});
       const win=okN===all;
       if(!opt.exam){if(!checked){tries++;if(win)good++;checked=true;}root.querySelector('.dc').textContent=cnt();}
-      if(!silent){if(win){show(true);if(opt.onDone)opt.onDone(true);}else{const s=root.querySelector('.ds');s.hidden=false;s.innerHTML=`<b>Správně ${okN} z ${all} odpovědí.</b> Červená oprav, nebo klikni na „Ukázat postup“.`;}}
+      if(!silent){if(win){show(true);if(opt.onDone)opt.onDone(true);}else{const s=root.querySelector('.ds');s.hidden=false;s.innerHTML=`<b>Správně ${okN} z ${all} odpovědí.</b> Červená oprav, nebo klikni na „${opt.help||'Ukázat postup'}“.`;}}
       return okN/all;}
-    function show(win){const s=root.querySelector('.ds');s.hidden=false;s.innerHTML=(win?'<b>Správně.</b><br>':'')+task.sol;}
+    function show(win){const s=root.querySelector('.ds');s.hidden=false;s.innerHTML=(win?'<b>Správně.</b><br>':'')+(typeof task.sol==='function'?task.sol(!!win):task.sol);}
+    root.addEventListener('input',e=>e.target.classList.remove('ok','bad'));
     if(!opt.exam||opt.onDone)root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')check();});
     next();api.check=check;api.show=show;api.next=next;return api;
   }
