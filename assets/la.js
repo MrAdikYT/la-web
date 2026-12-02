@@ -164,20 +164,20 @@
 
   /* ---------- generátory ---------- */
   const G={};
-  const nm=s=>`<b>${s}</b>`;
+  const pf=x=>x.n<0?`(${fs(x)})`:fs(x);
   G.linComb=()=>{const A=ri(3,3,-3,4),B=ri(3,3,-3,4),a=rnz(-3,3),b=rnz(-3,3);const C=A.map((row,i)=>row.map((x,j)=>add(mul(F(a),x),mul(F(b),B[i][j]))));
     const t=(k,s)=>`${k===1?'':k===-1?'−':String(k).replace('-','−')}${s}`;const expr=`${t(a,'A')} ${b<0?'−':'+'} ${t(Math.abs(b),'B')}`;
     return {q:`Jsou dány matice A = ${M(A)} a B = ${M(B)}. Najděte matici C = ${expr}.`,parts:[{label:'C =',mat:C}],
-      sol:`Násob každý prvek a sečti po pozicích: c<sub>ij</sub> = ${a}·a<sub>ij</sub> ${b<0?'−':'+'} ${Math.abs(b)}·b<sub>ij</sub>. Například c<sub>11</sub> = ${a}·${fs(A[0][0])} ${b<0?'−':'+'} ${Math.abs(b)}·${fs(B[0][0])} = ${fs(C[0][0])}.<br>C = ${M(C)}`};};
+      sol:`Násob každý prvek a sečti po pozicích: c<sub>ij</sub> = ${pf(F(a))}·a<sub>ij</sub> ${b<0?'−':'+'} ${Math.abs(b)}·b<sub>ij</sub>. Například c<sub>11</sub> = ${pf(F(a))}·${pf(A[0][0])} ${b<0?'−':'+'} ${Math.abs(b)}·${pf(B[0][0])} = ${fs(C[0][0])}.<br>C = ${M(C)}`};};
   G.matVec=()=>{const A=ri(3,3,-3,4),v=ri(3,1,-3,3);const R=mm(A,v);
     return {q:`Je dána matice A = ${M(A)} a vektor v = ${M(v)}. Vypočtěte A · v.`,parts:[{label:'A · v =',mat:R}],
-      sol:`Každý řádek A vynásob skalárně s v:<br>${A.map((row,i)=>row.map((x,k)=>`${fs(x)}·${fs(v[k][0])}`).join(' + ')+` = ${fs(R[i][0])}`).join('<br>')}`};};
+      sol:`Každý řádek A vynásob skalárně s v:<br>${A.map((row,i)=>row.map((x,k)=>`${pf(x)}·${pf(v[k][0])}`).join(' + ')+` = ${fs(R[i][0])}`).join('<br>')}`};};
   G.matMul=()=>{const s=pick([[3,3,2],[3,3,2],[2,3,3],[3,2,3],[3,3,3]]);const A=ri(s[0],s[1],-2,3),B=ri(s[1],s[2],-2,3),C=mm(A,B);
     return {q:`Jsou dány matice A = ${M(A)} (${s[0]}×${s[1]}) a B = ${M(B)} (${s[1]}×${s[2]}). Vypočtěte A · B.`,parts:[{label:`A · B (${s[0]}×${s[2]}) =`,mat:C}],
-      sol:`Prvek c<sub>ij</sub> = i-tý řádek A krát j-tý sloupec B. Například c<sub>11</sub> = ${A[0].map((x,k)=>`${fs(x)}·${fs(B[k][0])}`).join(' + ')} = ${fs(C[0][0])}.<br>Rozměr: (${s[0]}×${s[1]})·(${s[1]}×${s[2]}) = ${s[0]}×${s[2]}.<br>A·B = ${M(C)}`};};
+      sol:`Prvek c<sub>ij</sub> = i-tý řádek A krát j-tý sloupec B. Například c<sub>11</sub> = ${A[0].map((x,k)=>`${pf(x)}·${pf(B[k][0])}`).join(' + ')} = ${fs(C[0][0])}.<br>Rozměr: (${s[0]}×${s[1]})·(${s[1]}×${s[2]}) = ${s[0]}×${s[2]}.<br>A·B = ${M(C)}`};};
   G.matSq=()=>{const A=ri(3,3,-3,4),C=mm(A,A);
     return {q:`Je dána matice A = ${M(A)}. Určete matici A · A.`,parts:[{label:'A · A =',mat:C}],
-      sol:`Řádek krát sloupec té samé matice. c<sub>12</sub> = ${A[0].map((x,k)=>`${fs(x)}·${fs(A[k][1])}`).join(' + ')} = ${fs(C[0][1])}.<br>A·A = ${M(C)}`};};
+      sol:`Řádek krát sloupec té samé matice. c<sub>12</sub> = ${A[0].map((x,k)=>`${pf(x)}·${pf(A[k][1])}`).join(' + ')} = ${fs(C[0][1])}.<br>A·A = ${M(C)}`};};
   G.transpose=()=>{const A=ri(2,3,-4,5),B=ri(2,3,-3,3);const C=mm(tr(A),B);
     return {q:`A = ${M(A)}, B = ${M(B)}. Vypočtěte A<sup>T</sup> · B.`,parts:[{label:'A<sup>T</sup>·B =',mat:C}],
       sol:`A<sup>T</sup> = ${M(tr(A))} (řádky se stanou sloupci), rozměr 3×2 · 2×3 = 3×3.<br>A<sup>T</sup>B = ${M(C)}`};};

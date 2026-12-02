@@ -105,7 +105,7 @@
       :`<b>3.</b> Vyšel řádek, kde jsou vlevo samé nuly a vpravo nenulové číslo. Takový řádek říká 0 = něco jiného než 0, a to nejde. Soustava nemá řešení, ${kind} ${tn} <b>není</b> lineární kombinací.`;
     return {q:`V prostoru ${sp} rozhodněte, zda je ${kind} ${show(tn,t)} lineární kombinací ${poly?'polynomů':'vektorů'} ${V.map((v,i)=>show(names[i],v)).join(', ')}. Pokud ano, vyjádřete ho.`,
       parts:[{fields:[{label:`${kind} ${tn} lineární kombinací`,options:[['a','je'],['e','není']],check:x=>x===(c?'a':'e')}]
-        .concat(names.map((s,i)=>({label:`koeficient u ${s}:`,check:(x,all)=>c?near(num(x),c[i]):(!String(x).trim()&&all[0]==='e')})))}],
+        .concat(names.map((s,i)=>({label:`koeficient ${poly?'polynomu':'vektoru'} ${s}:`,check:(x,all)=>c?near(num(x),c[i]):(!String(x).trim()&&all[0]==='e')})))}],
       hint:'Když lineární kombinací není, nech koeficienty prázdné.',sol};
   };
 
@@ -115,7 +115,7 @@
     return {q:`Určete dimenzi a bázi podprostoru W = ⟨${names.join(', ')}⟩ prostoru ℝ<sup>${n}</sup>, kde ${V.map((v,i)=>`${names[i]} = ${vs(v)}`).join(', ')}.`,
       parts:[{fields:[{label:'dim W =',check:x=>num(x)===d}]},{label:'báze W (jeden vektor na řádek):',vec:{n,rows:k},judge:judgeBasis(d,v=>rank(V.concat([v]))===d)}],
       hint:'Uzná se každá správná báze. Nepotřebné řádky nech prázdné.',
-      sol:`<b>1.</b> Vektory napiš <b>do řádků</b> matice a eliminuj. Řádkové úpravy lineární obal nemění.${showSteps(g.steps,0)}<b>2.</b> Nenulových řádků je ${d}, takže <b>dim W = ${d}</b>. Bázi tvoří nenulové řádky: ${B.map(vs).join(', ')}.<br>Stejně dobrou bází jsou původní vektory ${pc.map(i=>names[i]).join(', ')}${d<k?', ostatní jsou na nich závislé':', protože jsou všechny nezávislé'}.`};
+      sol:`<b>1.</b> Vektory napiš <b>do řádků</b> matice a eliminuj. Řádkové úpravy lineární obal nemění.${showSteps(g.steps,0)}<b>2.</b> Nenulových řádků je ${d}${d<k?`, takže ${k-d===1?'jeden vektor je zbytečný':`${k-d} vektory jsou zbytečné`}`:', žádný vektor není zbytečný'}. Bázi tvoří ze zadaných vektorů <b>${pc.map(i=>names[i]).join(', ')}</b>.<br>Stejně správná báze jsou nenulové řádky poslední matice: ${B.map(vs).join(', ')}.<br><b>3.</b> Dimenze je počet vektorů v bázi, <b>dim W = ${d}</b>.`};
   };
 
   K.hom=(A,set)=>{
@@ -124,7 +124,7 @@
     return {q:(set?`Najděte bázi a dimenzi vektorového prostoru V všech vektorů x ∈ ℝ<sup>${n}</sup>, pro které platí`:'Určete bázi a dimenzi podprostoru řešení homogenní soustavy')+eqs(Af,z),
       parts:[{fields:[{label:'dimenze =',check:x=>num(x)===d}]},{label:'báze (jeden vektor na řádek):',vec:{n,rows:Math.min(n-1,3)},judge:judgeBasis(d,v=>A.every(w=>near(w.reduce((s,a,j)=>s+a*v[j],0),0)))}],
       hint:'Uzná se každá správná báze, i násobky. Nepotřebné řádky nech prázdné.',
-      sol:`<b>1.</b> Eliminace matice soustavy (pravé strany jsou nuly):${showSteps(g.steps,0)}<b>2.</b> Neznámých je ${n}, nenulových řádků ${g.piv.length}. <b>Dimenze = ${n} − ${g.piv.length} = ${d}</b> a právě tolik je parametrů: ${fr.map((j,i)=>`x<sub>${j+1}</sub> = ${pn[i]}`).join(', ')}.<br><b>3.</b> ${UP}${back(g,[...Array(n)].map((_,j)=>`x<sub>${j+1}</sub>`),Array(n).fill(0),R,pn)}<b>4.</b> Napiš výsledky vedle sebe jako jeden vektor a rozděl ho podle parametrů:<br>x = ${R.map((v,i)=>pn[i]+'·'+vs(v)).join(' + ')}.<br>Vektory u parametrů tvoří bázi${changed?' (zlomků se zbavíš vynásobením)':''}: <b>${N.map(vs).join(', ')}</b>. Zkouška: každý vektor dosaď do všech rovnic, musí vyjít 0.`};
+      sol:`<b>1.</b> Eliminace matice soustavy (pravé strany jsou nuly):${showSteps(g.steps,0)}<b>2.</b> Každý nenulový řádek určí jednu neznámou (tu na začátku), ostatní si zvol: ${fr.map((j,i)=>`x<sub>${j+1}</sub> = ${pn[i]}`).join(', ')}.<br><b>3.</b> ${UP}${back(g,[...Array(n)].map((_,j)=>`x<sub>${j+1}</sub>`),Array(n).fill(0),R,pn)}<b>4.</b> Napiš výsledky vedle sebe jako jeden vektor a rozděl ho podle parametrů:<br>x = ${R.map((v,i)=>pn[i]+'·'+vs(v)).join(' + ')}.<br>Vektory u parametrů tvoří bázi${changed?' (zlomků se zbavíš vynásobením)':''}: <b>${N.map(vs).join(', ')}</b>. <br><b>5.</b> Dimenze je počet vektorů v bázi, <b>dimenze = ${d}</b>. Kontrola: ${n} neznámé − ${g.piv.length} ${g.piv.length===1?'nenulový řádek':'nenulové řádky'} = ${d}. Zkouška: každý vektor dosaď do všech rovnic, musí vyjít 0.`};
   };
 
   /* B = vektory báze, I = jejich obrazy, u = hledáme obraz, w = hledáme vzor */

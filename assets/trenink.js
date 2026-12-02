@@ -78,6 +78,8 @@
   /* ---------- průvodce: jeden příklad po krocích ---------- */
   const FL=f=>({fields:f});
   const sel=(label,o,ok)=>({label,options:o,check:x=>x===ok});
+  /* parametry smí být p, q i t, s */
+  const anyPar=(s,f,pn)=>sameLin(s,f,pn)||sameLin(s,f,['t','s'].slice(0,pn.length))||sameLin(s,f,['s','t'].slice(0,pn.length));
   const val=(label,v)=>({label,check:x=>near(num(x),v)});
   const same=(a,b)=>a.every(x=>!isNaN(x))&&(b.every(x=>near(x,0))?a.every(x=>near(x,0)):a.some(x=>!near(x,0))&&rank([a,b])===1);
   const mx=(m,aug)=>M(m.map(w=>w.map(x=>Number.isInteger(x)?x:n2(x))),aug);
@@ -165,23 +167,23 @@
       end:bad?'Na test napiš: „Soustava nemá řešení, x není lineární kombinací vektorů u, v.“':`Na test napiš: „x = ${cs(c,nm)}“ a zkoušku: ${c.map((t,i)=>`${par(t)}·${vs(V[i])}`).join(' + ')} = ${vs(x)}.`};}};
 
   W.span=()=>{for(;;){
-    const n=pick([3,4]),V=indep(2,n,2);V.push(lc([rnz(-2,2),rnz(-1,2)],V));const d=rank(V),g=gauss(toF(V),0);if(!small(V,6)||!okG(g,9))continue;
+    const n=pick([3,4]),V=indep(2,n,2);V.push(lc([rnz(-2,2),rnz(-1,2)],V));const d=rank(V),g=gauss(toF(V),0),or=gauss(toF(T(V)),0).piv.map(i=>V[i]);if(!small(V,6)||!okG(g,9))continue;
     return {q:`Najdi bázi a dimenzi W = ⟨${V.map(vs).join(', ')}⟩.`,A:V,aug:0,flow:[
       {t:'Podprostor je zadaný vektory. Kam je v matici napíšeš?',parts:[FL([sel('vektory',vzRad,'r')])],sol:`Do řádků: ${M(toF(V))}`},EL,
-      {t:'Kolik vyšlo nenulových řádků?',parts:[FL([val('dim W =',d)])],sol:`Nenulové řádky jsou ${d}, dim W = ${d}.`},
-      S=>({t:'Napiš bázi.',parts:[{vec:{n,rows:d},judge:judgeBasis(d,v=>rank(V.concat([v]))===d)}],sol:`Stačí opsat nenulové řádky: ${gS(S).W.slice(0,d).map(vs).join(', ')}`})],
-      end:S=>`Na test napiš: „dim W = ${d}, bázi tvoří například vektory ${gS(S).W.slice(0,d).map(vs).join(' a ')}.“`};}};
+      S=>({t:'Řádek samých nul znamená, že jeden ze zadaných vektorů je zbytečný. Napiš bázi: buď zadané vektory bez toho zbytečného, nebo nenulové řádky poslední matice. Co nepotřebuješ, nech prázdné.',parts:[{vec:{n,rows:V.length},judge:judgeBasis(d,v=>rank(V.concat([v]))===d)}],sol:`Ze zadaných vektorů: <b>${or.map(vs).join(', ')}</b><br>Nebo nenulové řádky: ${gS(S).W.slice(0,d).map(vs).join(', ')}<br>Obojí je správně.`}),
+      {t:'Dimenze je počet vektorů v bázi. Kolik jich je?',parts:[FL([val('dim W =',d)])],sol:`V bázi jsou ${d} vektory, proto dim W = ${d}.`}],
+      end:`Na test napiš: „Bázi W tvoří například vektory ${or.map(vs).join(' a ')}, dim W = ${d}.“`};}};
 
   W.hom=()=>{for(;;){
     const n=pick([3,4]),A=indep(2,n,3),g=gauss(toF(A),0),R=nullsRaw(A),fr=[...Array(n).keys()].filter(j=>!g.piv.includes(j)),pn=['p','q'],x=[...Array(n)].map((_,i)=>`x<sub>${i+1}</sub>`);
     if(!okG(g,12)||!small(R,6))continue;const d=R.length;
     return {q:`Najdi bázi a dimenzi prostoru všech řešení soustavy${eqs(toF(A),A.map(()=>F(0)))}`,A,aug:0,flow:[
       mat(A,'Podprostor je zadaný rovnicemi. Opiš čísla u neznámých, kde neznámá chybí, je 0 (pravé strany jsou nuly, nepíšou se):'),EL,
-      {t:`Neznámé jsou ${n}. Kolik si jich smíš zvolit?`,parts:[FL([val('dimenze =',d)])],sol:`${n} neznámé − ${g.piv.length} nenulové řádky = ${d}`},
-      {t:'Které neznámé si zvolíš? Ty, které nejsou na začátku žádného řádku.',parts:[FL(x.map((t,j)=>sel(t,[['d','dopočítám'],['z','zvolím']],fr.includes(j)?'z':'d')))],sol:fr.map((j,i)=>`${x[j]} = ${pn[i]}`).join(', ')},
-      S=>({t:`Zvol ${fr.map((j,i)=>`${x[j]} = ${pn[i]}`).join(', ')} a odspodu vyjádři zbytek (piš třeba 2p${d>1?' − q':''}):`,parts:[FL(g.piv.slice().reverse().map(j=>({label:x[j]+' =',wide:true,check:s=>sameLin(s,(p,q)=>R[0][j]*p+(R[1]?R[1][j]*q:0),pn)})))],sol:bk(S,x,Array(n).fill(0),R,pn)}),
-      {t:`x = (${x.map((_,j)=>ex(0,R.map(v=>v[j]),pn)).join(', ')}). Rozděl ho podle písmen a napiš bázi:`,parts:[{vec:{n,rows:d},judge:judgeBasis(d,v=>ap(A,v).every(y=>near(y,0)))}],sol:`x = ${R.map((v,i)=>pn[i]+'·'+vs(v)).join(' + ')}`}],
-      end:`Na test napiš: „dimenze je ${d}, bázi tvoří například ${R.map(vs).join(' a ')}.“ Zkouška: každý vektor dosaď do obou rovnic, musí vyjít 0.`};}};
+      {t:'Řádky jsou zase rovnice. Každá ti určí jednu neznámou, tu na začátku řádku. Ostatní si zvolíš. Které to jsou?',parts:[FL(x.map((t,j)=>sel(t,[['d','dopočítám'],['z','zvolím']],fr.includes(j)?'z':'d')))],sol:fr.map((j,i)=>`${x[j]} = ${pn[i]}`).join(', ')},
+      S=>({t:`Zvol ${fr.map((j,i)=>`${x[j]} = ${pn[i]}`).join(', ')} a odspodu vyjádři zbytek (piš třeba 2p${d>1?' − q':''}, můžeš použít i t${d>1?' a s':''}):`,parts:[FL(g.piv.slice().reverse().map(j=>({label:x[j]+' =',wide:true,check:s=>anyPar(s,(p,q)=>R[0][j]*p+(R[1]?R[1][j]*q:0),pn.slice(0,d))})))],sol:bk(S,x,Array(n).fill(0),R,pn)}),
+      {t:`x = (${x.map((_,j)=>ex(0,R.map(v=>v[j]),pn)).join(', ')}). Vytkni ${d>1?'písmena':'písmeno p'}, ${d>1?'vektory za nimi jsou':'vektor za ním je'} báze:`,parts:[{vec:{n,rows:d},judge:judgeBasis(d,v=>ap(A,v).every(y=>near(y,0)))}],sol:`x = ${R.map((v,i)=>pn[i]+'·'+vs(v)).join(' + ')}`},
+      {t:'Dimenze je počet vektorů v bázi. Kolik jich je?',parts:[FL([val('dimenze =',d)])],sol:`V bázi ${d>1?`jsou ${d} vektory`:'je 1 vektor'}, dimenze je ${d}. Kontrola: ${n} neznámé − ${g.piv.length} nenulové řádky = ${d}.`}],
+      end:`Na test napiš: „Bázi tvoří například ${d>1?'vektory':'vektor'} ${R.map(vs).join(' a ')}, dimenze je ${d}.“ Zkouška: každý vektor dosaď do obou rovnic, musí vyjít 0.`};}};
 
   const co=[['v','vzorů (vektorů v závorce za A)'],['o','obrazů (vektorů za rovnítkem)']];
   W.obraz=()=>{for(;;){
@@ -204,11 +206,11 @@
     return {q:`Lineární zobrazení A: ${B.map((b,i)=>`A${vs(b)} = ${vs(I[i])}`).join(', ')}. Najdi <b>všechny vzory</b> vektoru ${vs(w)}.`,A,aug:1,flow:[
       {t:`Z čeho budeš skládat vektor ${vs(w)}?`,parts:[FL([sel('z',co,'o')])],sol:'Hledáš vzor, takže zadaný vektor je obraz a skládá se z obrazů.'},
       mat(A,`Obrazy do sloupců, ${vs(w)} do posledního sloupce:`,I.map(vs)),EL,
-      S=>{const {f,a,z,dop}=par3(S),nm=named(S,an,I.map(vs));return {t:`Dvě rovnice, tři neznámé. Zvol ${nm[f]} = p a dopočítej zbytek (piš třeba 1 + 2p):`,parts:[FL(dop.map(i=>({label:nm[i]+' =',wide:true,check:s=>sameLin(s,p=>a[i]+z[i]*p,['p'])})))],sol:bk(S,an,a,[z],['p'])};},
+      S=>{const {f,a,z,dop}=par3(S),nm=named(S,an,I.map(vs));return {t:`Dvě rovnice, tři neznámé. Zvol ${nm[f]} = p a dopočítej zbytek (piš třeba 1 + 2p):`,parts:[FL(dop.map(i=>({label:nm[i]+' =',wide:true,check:s=>anyPar(s,p=>a[i]+z[i]*p,['p'])})))],sol:bk(S,an,a,[z],['p'])};},
       S=>{const {a,z,x0,k}=par3(S);return {t:`Stejná čísla použij na <b>vzory</b> ${B.map(vs).join(', ')}. Část bez p dá x<sub>0</sub>, čísla u p dají k:`,parts:[{vec:{n:3,rows:2,names:['x<sub>0</sub>','k']},
         judge:V=>[!!V[0]&&!V[0].some(isNaN)&&im(V[0]).every((y,j)=>near(y,w[j])),!!V[1]&&!V[1].some(isNaN)&&V[1].some(t=>!near(t,0))&&im(V[1]).every(y=>near(y,0))]}],
         sol:`x<sub>0</sub> = ${a.map((t,i)=>`${par(t)}·${vs(B[i])}`).join(' + ')} = ${vs(x0)}<br>k = ${z.map((t,i)=>`${par(t)}·${vs(B[i])}`).join(' + ')} = ${vs(k)}`};}],
-      end:S=>{const {x0,k}=par3(S);return `Na test napiš: „Vzory jsou x = ${vs(x0)} + p·${vs(k)}, p ∈ ℝ.“`;}};}};
+      end:S=>{const {x0,k}=par3(S);return `Na test napiš: „Vzory jsou x = ${vs(x0)} + p·${vs(k)}, p ∈ ℝ.“ Totéž v jednom vektoru: x = (${x0.map((t,i)=>ex(t,[k[i]],['p'])).join(', ')}).`;}};}};
   function ap2(B,I){return v=>lc(solve(B,v),I);}
 
   const st=document.createElement('style');st.textContent='.gd .gq{font-size:1.1rem;font-weight:600;line-height:1.55;margin:14px 0}.gd .md{margin:10px 0}.gd input:disabled,.gd select:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:currentColor}.gd .grid input{width:min(5.2em,14.5vw);padding:7px 2px}.gd .md .mq{font-size:1rem;font-weight:400}.gd .gn{display:block;font-size:.8rem;font-weight:700;color:var(--accent);margin-bottom:4px}.gd .md.hotovo .db{display:none}.gd .md.hotovo{border-color:var(--ok)}.gd .ge button{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}';document.head.appendChild(st);

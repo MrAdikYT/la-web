@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báze a dimenze podprostoru</title>
-<link rel="stylesheet" href="../assets/course.css?v=12">
+<link rel="stylesheet" href="../assets/course.css?v=13">
 <style>
 pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;line-height:1.55;font-size:.92rem;overflow-x:auto}
 .ex{overflow-x:auto}
@@ -45,15 +45,18 @@ pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--l
 1 2  1
 0 1 −1
 0 0  0     zbytečný</pre>
-<p>Zbyly 2 nenulové řádky. <b>dim W = 2, báze je (1, 2, 1) a (0, 1, −1).</b> Hotovo.</p>
-<div class="box rule"><b>A:</b> vektory do řádků → eliminuj → nenulové řádky jsou báze a jejich počet je dimenze.</div>
+<p>Třetí řádek se vynuloval, takže třetí vektor je zbytečný (je to součet prvních dvou). Vyhoď ho a zbylé zadané vektory jsou <b>báze: (1, 2, 1) a (1, 3, 0)</b>.</p>
+<p>Teď spočítej, kolik jich v bázi je. Dva, takže <b>dim W = 2</b>. Hotovo.</p>
+<p>Za bázi můžeš napsat i nenulové řádky poslední matice, tedy (1, 2, 1) a (0, 1, −1). Obojí je správně. Ve výsledcích sbírky jsou zadané vektory.</p>
+<div class="box trap"><b>Když jsi cestou prohazoval řádky</b>, hlídej, který vektor se vynuloval. Jestli si nejsi jistý, napiš nenulové řádky poslední matice, ty platí vždycky.</div>
+<div class="box rule"><b>A:</b> vektory do řádků → eliminuj → zbytečné vyhoď, co zbylo, je báze → spočítej vektory v bázi, to je dimenze.</div>
 <p>Když žádný řádek nul nevyjde, není zbytečný žádný vektor a dimenze je počet zadaných vektorů.</p>
 
 <h2>3. Postup B: zadané jsou rovnice</h2>
 <p>Zadání: najdi bázi a dimenzi všech řešení rovnice x<sub>1</sub> + 2x<sub>2</sub> − x<sub>3</sub> = 0.</p>
 <p>Řešení je nekonečně mnoho, třeba (1, 0, 1) nebo (−2, 1, 0). Báze je pár řešení, ze kterých namícháš všechna ostatní.</p>
 <p><b>Krok 1.</b> Eliminuj. Tady je jediná rovnice, takže je hotovo. Máš 1 nenulový řádek.</p>
-<p><b>Krok 2.</b> Neznámé jsou 3, rovnice 1, takže 3 − 1 = <b>2 neznámé si smíš zvolit</b>. Vol ty, které nejsou na začátku řádku, a napiš za ně písmena:</p>
+<p><b>Krok 2.</b> Rovnice určí jednu neznámou, tu na začátku řádku (x<sub>1</sub>). Ostatní si zvol a napiš za ně písmena. Ve sbírce je p, ve vzorových řešeních t a s, na písmenu nezáleží:</p>
 <pre class="calc">x₂ = p
 x₃ = q
 x₁ + 2p − q = 0  → x₁ = −2p + q</pre>
@@ -61,12 +64,14 @@ x₁ + 2p − q = 0  → x₁ = −2p + q</pre>
 <pre class="calc">x = (−2p + q,  p,  q)
   = p·(−2, 1, 0) + q·(1, 0, 1)</pre>
 <p>Jak se to rozdělí? Z každého políčka si vezmi číslo u p: −2, 1, 0. Pak číslo u q: 1, 0, 1. Kde písmeno není, je nula.</p>
-<p><b>Krok 4.</b> Vektory za písmeny jsou báze: <b>(−2, 1, 0) a (1, 0, 1), dimenze 2.</b></p>
+<p><b>Krok 4.</b> Vektory za písmeny jsou <b>báze: (−2, 1, 0) a (1, 0, 1)</b>.</p>
+<p><b>Krok 5.</b> V bázi jsou dva vektory, takže <b>dimenze je 2</b>.</p>
 <p><b>Zkouška:</b> dosaď (−2, 1, 0): −2 + 2·1 − 0 = 0. Sedí.</p>
-<div class="box rule"><b>B:</b> eliminuj → neznámé bez schodu = p, q → dopočítej zbytek odspodu → rozděl podle p a q → vektory u písmen jsou báze.<br><b>dimenze = počet neznámých − počet nenulových řádků</b></div>
+<div class="box rule"><b>B:</b> eliminuj → neznámé bez schodu = p, q → dopočítej zbytek odspodu → rozděl podle p a q → vektory u písmen jsou báze → jejich počet je dimenze.<br>Kontrola: počet neznámých − počet nenulových řádků musí vyjít stejně.</div>
 
 <h2>4. Na co si dát pozor</h2>
-<div class="box trap"><b>Nepleť si dimenzi.</b> V postupu A je to počet nenulových řádků. V postupu B počet neznámých <b>minus</b> nenulové řádky.</div>
+<div class="box rule"><b>Dimenze je vždycky to samé: počet vektorů v bázi.</b> Proto ji piš až nakonec, jen ty vektory spočítej.</div>
+<div class="box trap"><b>Nepleť si ji s počtem čísel ve vektoru.</b> Vektor (−1, 1, 0) má tři čísla, protože leží v ℝ<sup>3</sup>. Když je ale v bázi sám, dimenze je 1.</div>
 <ul>
 <li>Složitý zápis V = {x ∈ ℝ³: 2x<sub>1</sub> + x<sub>2</sub> − x<sub>3</sub> = 0, x<sub>1</sub> − x<sub>2</sub> − x<sub>3</sub> = 0} čti „všechny trojice x, pro které platí tyhle dvě rovnice“. Je to postup B.</li>
 <li>„Homogenní soustava“ znamená rovnice, které mají vpravo nuly. Taky postup B.</li>
@@ -83,7 +88,7 @@ x₁ + 2p − q = 0  → x₁ = −2p + q</pre>
 
 <h2>Vzpomeň si</h2>
 <p class="side">Odpověz nahlas nebo na papír a teprve pak otevři. Co si vybavíš sám, to si budeš pamatovat i zítra.</p>
-<details class="recall"><summary>Zadání je ⟨u<sub>1</sub>, u<sub>2</sub>, u<sub>3</sub>⟩. Co uděláš?</summary><p>Vektory do řádků, eliminace, nenulové řádky jsou báze.</p></details>
+<details class="recall"><summary>Zadání je ⟨u<sub>1</sub>, u<sub>2</sub>, u<sub>3</sub>⟩. Co uděláš?</summary><p>Vektory do řádků, eliminace. Co se vynuluje, je zbytečné, zbylé vektory jsou báze.</p></details>
 <details class="recall"><summary>Zadání jsou rovnice = 0. Co uděláš?</summary><p>Eliminace, neznámé bez schodu zvolím jako p, q, zbytek dopočítám a rozdělím podle písmen.</p></details>
 <details class="recall"><summary>4 neznámé, 1 nenulový řádek. Dimenze řešení?</summary><p>4 − 1 = 3.</p></details>
 <details class="recall"><summary>Vyšla mi jiná báze než ve výsledcích. Je to špatně?</summary><p>Nemusí být. Zkontroluj počet vektorů, že jsou nezávislé a že každý splňuje zadané rovnice.</p></details>
@@ -105,10 +110,10 @@ x₁ + 2p − q = 0  → x₁ = −2p + q</pre>
 <p class="side"><b>Zdroj:</b> cvičení 6–8 a neřešené příklady k procvičení z webu garanta předmětu (Lineární algebra pro program Informatika, VŠB-TUO, FEI).</p>
 </main>
 
-<script src="../assets/quiz.js?v=12"></script>
-<script src="../assets/la.js?v=12"></script>
-<script src="../assets/vec.js?v=12"></script>
-<script src="../assets/trenink.js?v=12"></script>
+<script src="../assets/quiz.js?v=13"></script>
+<script src="../assets/la.js?v=13"></script>
+<script src="../assets/vec.js?v=13"></script>
+<script src="../assets/trenink.js?v=13"></script>
 <script>
 const K=LA.K;
 LA.guide("g1",LA.W.span);
