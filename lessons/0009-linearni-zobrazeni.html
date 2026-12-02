@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lineární zobrazení: obraz a vzor</title>
-<link rel="stylesheet" href="../assets/course.css?v=7">
+<link rel="stylesheet" href="../assets/course.css?v=8">
 <style>
-pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;line-height:1.6;overflow-x:auto}
+pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;line-height:1.55;font-size:.92rem;overflow-x:auto}
 .ex{overflow-x:auto}
 </style>
 </head>
@@ -18,28 +18,56 @@ pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--l
 <header class="lesson">
 <div class="kicker">LA · test 2 · oblast 4 (4 body)</div>
 <h1>Lineární zobrazení: obraz a vzor</h1>
-<p class="lede">Zobrazení je zadané obrazy několika vektorů. Obraz i vzor najdeš stejným trikem: vyjádřit lineární kombinací a přenést koeficienty.</p>
+<p class="lede">Zobrazení je stroj: vložíš vektor a vypadne jiný. O stroji víš jen pár ukázek a máš spočítat, co vypadne pro další vektor, nebo co se do něj vložilo.</p>
 </header>
+<p class="side">Nerozumíš některému slovu? <a href="0011-vektory-od-nuly.html#slovnicek">Slovníček</a>. Nejde ti počítání s maticí? <a href="0012-soustavy-od-nuly.html">Rovnice a eliminace od nuly</a>.</p>
 
-<h2>1. Hlavní myšlenka</h2>
-<p>Lineární zobrazení zachovává lineární kombinace:</p>
-<div class="formula">A(α<sub>1</sub>v<sub>1</sub> + α<sub>2</sub>v<sub>2</sub> + α<sub>3</sub>v<sub>3</sub>) = α<sub>1</sub>A(v<sub>1</sub>) + α<sub>2</sub>A(v<sub>2</sub>) + α<sub>3</sub>A(v<sub>3</sub>)</div>
-<p>Když znáš obrazy vektorů báze, znáš celé zobrazení. Koeficienty α jsou <b>stejné</b> vlevo i vpravo.</p>
+<h2>1. O co jde</h2>
+<p><b>Zobrazení</b> A je stroj, do kterého vložíš vektor a vypadne jiný vektor. Představ si pokladnu: vložíš balíček a pokladna ukáže (cena, váha).</p>
+<pre class="calc">v₁ = (1, 2)   A(v₁) = (10, 3)
+v₂ = (3, 1)   A(v₂) = (20, 4)</pre>
+<p>Čti: balíček v<sub>1</sub> stojí 10 a váží 3. Co do stroje vložíš, je <b>vzor</b>. Co vypadne, je <b>obraz</b>. Vektor (10, 3) je obraz vektoru (1, 2) a (1, 2) je vzor vektoru (10, 3).</p>
+<p>Slovo <b>lineární</b> znamená, že se pokladna chová rozumně: dva balíčky stojí dvakrát tolik a za dva různé balíčky se ceny sečtou.</p>
+<div class="formula">A(2v₁ + v₂) = 2·A(v₁) + A(v₂)</div>
+<p>Počty (2 a 1) jsou vlevo i vpravo stejné. <b>Na tom stojí celá úloha.</b></p>
 
-<h2>2. Obraz vektoru u: A(u) = ?</h2>
-<div class="box rule"><ol>
-<li>Vyjádři u jako kombinaci <b>vzorů</b> (vektorů v závorkách za A): u = α<sub>1</sub>v<sub>1</sub> + α<sub>2</sub>v<sub>2</sub> + …</li>
-<li>Se stejnými koeficienty sečti <b>obrazy</b>: A(u) = α<sub>1</sub>A(v<sub>1</sub>) + α<sub>2</sub>A(v<sub>2</sub>) + …</li>
-</ol></div>
+<h2>2. Hledáš obraz: kolik to bude stát?</h2>
+<p>Zadání: urči A(5, 5).</p>
+<p><b>Krok 1. Z čeho se (5, 5) skládá?</b> Hledáš α<sub>1</sub>·(1, 2) + α<sub>2</sub>·(3, 1) = (5, 5). To je úplně stejný výpočet jako v <a href="0007-linearni-kombinace.html">lekci o lineární kombinaci</a>:</p>
+<pre class="calc">1 3 | 5
+2 1 | 5     r₂ − 2r₁
 
-<h2>3. Vzor vektoru w: A(x) = w, x = ?</h2>
-<div class="box rule"><ol>
-<li>Opačně: vyjádři w jako kombinaci <b>obrazů</b>: w = α<sub>1</sub>A(v<sub>1</sub>) + α<sub>2</sub>A(v<sub>2</sub>) + …</li>
-<li>Se stejnými koeficienty sečti <b>vzory</b>: x = α<sub>1</sub>v<sub>1</sub> + α<sub>2</sub>v<sub>2</sub> + …</li>
-</ol></div>
-<p>U zobrazení ℝ³ → ℝ² nebo P<sub>2</sub> → ℝ² jsou 2 rovnice pro 3 koeficienty, jeden je tedy parametr p a vzorů je <b>nekonečně mnoho</b>: x = x<sub>0</sub> + p·k. Na testu napiš všechny, i s p ∈ ℝ. Když soustava nemá řešení, vzor neexistuje.</p>
-<div class="box trap"><b>Nejčastější chyba:</b> prohodit, co se vyjadřuje z čeho. Hledáš obraz → rozkládáš pomocí vzorů. Hledáš vzor → rozkládáš pomocí obrazů.</div>
-<p>U <b>polynomů</b> porovnávej koeficienty u x², x a 1. Výsledný vzor je zase polynom.</p>
+1  3 | 5
+0 −5 | −5   → α₂ = 1, α₁ = 2</pre>
+<p><b>Krok 2. Stejné počty použij na ceny:</b></p>
+<pre class="calc">A(5, 5) = 2·(10, 3) + 1·(20, 4)
+        = (20, 6) + (20, 4)
+        = (40, 10)</pre>
+
+<h2>3. Hledáš vzor: co jsem koupil?</h2>
+<p>Zadání: najdi vzor vektoru (30, 7). Víš tedy cenu a váhu a hledáš obsah. Postup je pozpátku.</p>
+<p><b>Krok 1. Z jakých cen se (30, 7) skládá?</b> Hledáš α<sub>1</sub>·(10, 3) + α<sub>2</sub>·(20, 4) = (30, 7). Vyjde α<sub>1</sub> = 1, α<sub>2</sub> = 1.</p>
+<p><b>Krok 2. Stejné počty použij na balíčky:</b></p>
+<div class="formula">x = 1·(1, 2) + 1·(3, 1) = (4, 3)</div>
+
+<div class="box rule"><b>Na test:</b><br><b>Hledáš obraz</b> → do sloupců napiš vzory (to, co je v závorce za A) → najdi α → použij je na obrazy.<br><b>Hledáš vzor</b> → do sloupců napiš obrazy (to, co je za rovnítkem) → najdi α → použij je na vzory.</div>
+
+<h2>4. Když je vzorů nekonečně mnoho</h2>
+<p>Na testu jdou do stroje často tři čísla a vypadnou dvě. Pak máš tři balíčky, ale jen dvě rovnice (cena a váha). Stejnou cenu a váhu jde nakoupit více způsoby, a proto v řešení zbyde parametr <b>p</b>, tedy číslo, které si smíš zvolit.</p>
+<p>Počítá se dál úplně stejně, jen s p. Kdyby třeba vyšlo α<sub>1</sub> = 4 + p, α<sub>2</sub> = 1 + p, α<sub>3</sub> = p a balíčky byly (1, 1, 0), (1, 1, 1), (0, 1, 0), dosaď:</p>
+<pre class="calc">x = (4 + p)·(1, 1, 0)
+  + (1 + p)·(1, 1, 1)
+  + p·(0, 1, 0)
+
+bez p:  4·(1, 1, 0) + 1·(1, 1, 1)
+        = (5, 5, 1)
+u p:    (1, 1, 0) + (1, 1, 1)
+        + (0, 1, 0) = (2, 3, 1)
+
+x = (5, 5, 1) + p·(2, 3, 1),  p ∈ ℝ</pre>
+<p>Zápis p ∈ ℝ znamená „p je jakékoli číslo“. Na test napiš celý tenhle tvar, protože zadání chce <b>všechny</b> vzory. V procvičování se část bez p jmenuje x<sub>0</sub> a vektor u p se jmenuje k.</p>
+<div class="box trap"><b>Nejčastější chyba</b> je prohodit, co patří do matice. Pomůcka: zadaný balíček skládej z balíčků, zadanou cenu skládej z cen.</div>
+<p><b>U polynomů</b> vypiš čísla před x², x a číslo bez x. Když hledáš vzor, výsledek na konci přepiš zpátky na polynom: (5, 5, 1) je 5x² + 5x + 1.</p>
 
 <h2>Řešené příklady ze sbírky</h2>
 <p class="side">Úlohy na testu mají být typově podobné právě těmto. Nejdřív je zkus sám na papír, pak otevři řešení.</p>
@@ -60,9 +88,9 @@ pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--l
 <p class="side"><b>Zdroj:</b> cvičení 6–8 a neřešené příklady k procvičení z webu garanta předmětu (Lineární algebra pro program Informatika, VŠB-TUO, FEI).</p>
 </main>
 
-<script src="../assets/quiz.js?v=7"></script>
-<script src="../assets/la.js?v=7"></script>
-<script src="../assets/vec.js?v=7"></script>
+<script src="../assets/quiz.js?v=8"></script>
+<script src="../assets/la.js?v=8"></script>
+<script src="../assets/vec.js?v=8"></script>
 <script>
 const K=LA.K;
 LA.solved("sol",[

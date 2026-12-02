@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báze a dimenze podprostoru</title>
-<link rel="stylesheet" href="../assets/course.css?v=7">
+<link rel="stylesheet" href="../assets/course.css?v=8">
 <style>
-pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;line-height:1.6;overflow-x:auto}
+pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;line-height:1.55;font-size:.92rem;overflow-x:auto}
 .ex{overflow-x:auto}
 </style>
 </head>
@@ -18,27 +18,61 @@ pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--l
 <header class="lesson">
 <div class="kicker">LA · test 2 · oblast 3 (4 body)</div>
 <h1>Báze a dimenze podprostoru</h1>
-<p class="lede">Podprostor bývá zadaný dvěma způsoby: jako obal vektorů ⟨u₁, u₂, u₃⟩, nebo jako řešení homogenní soustavy. Na každý je jiný postup.</p>
+<p class="lede">Máš najít co nejmenší sadu vektorů, ze které se dá poskládat celá zadaná skupina vektorů. Té sadě se říká báze a počtu vektorů v ní dimenze.</p>
 </header>
+<p class="side">Nerozumíš některému slovu? <a href="0011-vektory-od-nuly.html#slovnicek">Slovníček</a>. Nejde ti počítání s maticí? <a href="0012-soustavy-od-nuly.html">Rovnice a eliminace od nuly</a>.</p>
 
-<h2>1. Podprostor zadaný vektory: W = ⟨u<sub>1</sub>, u<sub>2</sub>, u<sub>3</sub>⟩</h2>
-<div class="box rule"><ol>
-<li>Vektory napiš <b>do řádků</b> matice.</li>
-<li>Eliminuj na schodovitý tvar.</li>
-<li><b>dim W = počet nenulových řádků</b>, bázi tvoří tyto nenulové řádky.</li>
-</ol></div>
-<p>Když nevyjde žádný nulový řádek, jsou vektory nezávislé a bází jsou rovnou ony samy.</p>
+<h2>1. O co jde</h2>
+<p>Minule jsme zjišťovali, jestli je mezi balíčky něco zbytečné. Teď se má zbytečné <b>vyhodit</b> a napsat, co zbylo. To, co zbylo, je <b>báze</b>. Kolik vektorů zbylo, je <b>dimenze</b>.</p>
+<p>Skupině vektorů, pro kterou bázi hledáš, se říká <b>podprostor</b>. Zadání ji popíše jedním ze dvou způsobů a podle toho se pozná postup:</p>
+<table>
+<tr><th>v zadání vidíš</th><th>znamená to</th><th>postup</th></tr>
+<tr><td>W = ⟨u<sub>1</sub>, u<sub>2</sub>, u<sub>3</sub>⟩</td><td>všechno, co jde namíchat z u<sub>1</sub>, u<sub>2</sub>, u<sub>3</sub></td><td>A</td></tr>
+<tr><td>rovnice = 0</td><td>všechny vektory, které rovnice splní</td><td>B</td></tr>
+</table>
 
-<h2>2. Podprostor zadaný rovnicemi: řešení A·x = o</h2>
-<div class="box rule"><ol>
-<li>Eliminuj matici soustavy (pravé strany jsou nuly).</li>
-<li><b>dimenze = počet neznámých − počet nenulových řádků</b> = počet parametrů.</li>
-<li>Neznámé bez schodu zvol jako parametry p, q, zbytek dopočítej odspodu.</li>
-<li>Řešení rozděl podle parametrů: x = p·(…) + q·(…). <b>Vektory u parametrů jsou báze.</b></li>
-</ol></div>
-<p>Zápis V = {x ∈ ℝ³: 2x<sub>1</sub> + x<sub>2</sub> − x<sub>3</sub> = 0, x<sub>1</sub> − x<sub>2</sub> − x<sub>3</sub> = 0} je totéž, jen jinak napsané: pod sebe si opiš rovnice a řeš soustavu.</p>
-<div class="box trap"><b>Nepleť si to.</b> U vektorů je dimenze počet nenulových řádků. U rovnic je to počet neznámých <b>minus</b> nenulové řádky.</div>
-<p>Báze není jediná. Místo (−5/3, 4/3, 1) můžeš napsat (−5, 4, 3), pořadí vektorů taky nevadí. Pokud se zadání ptá, <b>proč</b> jde o podprostor: součet dvou řešení i násobek řešení homogenní soustavy je zase řešení.</p>
+<h2>2. Postup A: zadané jsou vektory</h2>
+<p>Zadání: najdi bázi a dimenzi W = ⟨(1, 2, 1), (1, 3, 0), (2, 5, 1)⟩.</p>
+<p>Vektory napiš <b>do řádků</b>, tak jak jsou, a eliminuj. Co je zbytečné, změní se samo na řádek nul:</p>
+<pre class="calc">1 2  1
+1 3  0     r₂ − r₁
+2 5  1     r₃ − 2r₁
+
+1 2  1
+0 1 −1
+0 1 −1     r₃ − r₂
+
+1 2  1
+0 1 −1
+0 0  0     zbytečný</pre>
+<p>Zbyly 2 nenulové řádky. <b>dim W = 2, báze je (1, 2, 1) a (0, 1, −1).</b> Hotovo.</p>
+<div class="box rule"><b>A:</b> vektory do řádků → eliminuj → nenulové řádky jsou báze a jejich počet je dimenze.</div>
+<p>Když žádný řádek nul nevyjde, není zbytečný žádný vektor a dimenze je počet zadaných vektorů.</p>
+
+<h2>3. Postup B: zadané jsou rovnice</h2>
+<p>Zadání: najdi bázi a dimenzi všech řešení rovnice x<sub>1</sub> + 2x<sub>2</sub> − x<sub>3</sub> = 0.</p>
+<p>Řešení je nekonečně mnoho, třeba (1, 0, 1) nebo (−2, 1, 0). Báze je pár řešení, ze kterých namícháš všechna ostatní.</p>
+<p><b>Krok 1.</b> Eliminuj. Tady je jediná rovnice, takže je hotovo. Máš 1 nenulový řádek.</p>
+<p><b>Krok 2.</b> Neznámé jsou 3, rovnice 1, takže 3 − 1 = <b>2 neznámé si smíš zvolit</b>. Vol ty, které nejsou na začátku řádku, a napiš za ně písmena:</p>
+<pre class="calc">x₂ = p
+x₃ = q
+x₁ + 2p − q = 0  → x₁ = −2p + q</pre>
+<p><b>Krok 3.</b> Napiš řešení jako jeden vektor a rozděl ho na část s p a část s q:</p>
+<pre class="calc">x = (−2p + q,  p,  q)
+  = p·(−2, 1, 0) + q·(1, 0, 1)</pre>
+<p>Jak se to rozdělí? Z každého políčka si vezmi číslo u p: −2, 1, 0. Pak číslo u q: 1, 0, 1. Kde písmeno není, je nula.</p>
+<p><b>Krok 4.</b> Vektory za písmeny jsou báze: <b>(−2, 1, 0) a (1, 0, 1), dimenze 2.</b></p>
+<p><b>Zkouška:</b> dosaď (−2, 1, 0): −2 + 2·1 − 0 = 0. Sedí.</p>
+<div class="box rule"><b>B:</b> eliminuj → neznámé bez schodu = p, q → dopočítej zbytek odspodu → rozděl podle p a q → vektory u písmen jsou báze.<br><b>dimenze = počet neznámých − počet nenulových řádků</b></div>
+
+<h2>4. Na co si dát pozor</h2>
+<div class="box trap"><b>Nepleť si dimenzi.</b> V postupu A je to počet nenulových řádků. V postupu B počet neznámých <b>minus</b> nenulové řádky.</div>
+<ul>
+<li>Složitý zápis V = {x ∈ ℝ³: 2x<sub>1</sub> + x<sub>2</sub> − x<sub>3</sub> = 0, x<sub>1</sub> − x<sub>2</sub> − x<sub>3</sub> = 0} čti „všechny trojice x, pro které platí tyhle dvě rovnice“. Je to postup B.</li>
+<li>„Homogenní soustava“ znamená rovnice, které mají vpravo nuly. Taky postup B.</li>
+<li>Správných bází je víc. Zlomků se zbavíš vynásobením: místo (−5/3, 4/3, 1) napiš (−5, 4, 3). Dimenze vyjde vždycky stejná.</li>
+<li>Kdyby se zadání ptalo, <b>proč</b> je to podprostor: když sečteš dvě řešení nebo řešení vynásobíš číslem, dostaneš zase řešení.</li>
+</ul>
 
 <h2>Řešené příklady ze sbírky</h2>
 <p class="side">Úlohy na testu mají být typově podobné právě těmto. Nejdřív je zkus sám na papír, pak otevři řešení.</p>
@@ -57,9 +91,9 @@ pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--l
 <p class="side"><b>Zdroj:</b> cvičení 6–8 a neřešené příklady k procvičení z webu garanta předmětu (Lineární algebra pro program Informatika, VŠB-TUO, FEI).</p>
 </main>
 
-<script src="../assets/quiz.js?v=7"></script>
-<script src="../assets/la.js?v=7"></script>
-<script src="../assets/vec.js?v=7"></script>
+<script src="../assets/quiz.js?v=8"></script>
+<script src="../assets/la.js?v=8"></script>
+<script src="../assets/vec.js?v=8"></script>
 <script>
 const K=LA.K;
 LA.solved("sol",[

@@ -4,45 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lineární závislost, nezávislost a báze</title>
-<link rel="stylesheet" href="../assets/course.css?v=7">
+<link rel="stylesheet" href="../assets/course.css?v=8">
 <style>
-pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;line-height:1.6;overflow-x:auto}
+pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;line-height:1.55;font-size:.92rem;overflow-x:auto}
 .ex{overflow-x:auto}
 </style>
 </head>
 <body>
 <nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/la-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
 <main>
-<nav class="crumbs"><a href="../index.html">← Menu</a> · <a href="0007-linearni-kombinace.html">Lineární kombinace →</a> · <a href="../reference/tahak-2.html">Tahák</a></nav>
+<nav class="crumbs"><a href="../index.html">← Menu</a> · <a href="0012-soustavy-od-nuly.html">← Základ B</a> · <a href="0007-linearni-kombinace.html">Lineární kombinace →</a> · <a href="../reference/tahak-2.html">Tahák</a></nav>
 
 <header class="lesson">
 <div class="kicker">LA · test 2 · oblast 1 (3 body)</div>
 <h1>Lineární závislost, nezávislost a báze</h1>
-<p class="lede">Rozhodnout výpočtem, jestli jsou vektory nebo polynomy lineárně závislé, a jestli tvoří bázi. Vždy to je jedna homogenní soustava.</p>
+<p class="lede">Dostaneš několik vektorů (seznamů čísel) a máš zjistit, jestli je některý zbytečný, tedy jestli jde složit z ostatních.</p>
 </header>
+<p class="side">Nerozumíš některému slovu? <a href="0011-vektory-od-nuly.html#slovnicek">Slovníček</a>. Nejde ti počítání s maticí? <a href="0012-soustavy-od-nuly.html">Rovnice a eliminace od nuly</a>.</p>
 
 <h2>1. O co jde</h2>
-<p>Vektory v<sub>1</sub>, …, v<sub>k</sub> jsou <b>lineárně nezávislé</b>, když rovnice</p>
-<div class="formula">α<sub>1</sub>v<sub>1</sub> + α<sub>2</sub>v<sub>2</sub> + … + α<sub>k</sub>v<sub>k</sub> = o</div>
-<p>má <b>jediné</b> řešení α<sub>1</sub> = … = α<sub>k</sub> = 0. Když má i nenulové řešení, jsou <b>závislé</b>: některý vektor jde složit z ostatních.</p>
+<p>Vektor je seznam čísel, představ si ho jako obsah balíčku. Máme tři balíčky:</p>
+<pre class="calc">u = (1, 2, 1)
+v = (1, 3, 0)
+w = (2, 5, 1)</pre>
+<p>Když sečteš u + v, vyjde (2, 5, 1), a to je přesně w. Balíček w je tedy <b>zbytečný</b>. Takovým vektorům se říká <b>lineárně závislé</b>. Kdyby žádný zbytečný nebyl, byly by <b>lineárně nezávislé</b>.</p>
+<p>Tady to šlo vidět od oka. Na testu to musíš ukázat výpočtem.</p>
 
-<h2>2. Postup na test</h2>
-<div class="box rule"><ol>
-<li>Napiš rovnici α<sub>1</sub>u + α<sub>2</sub>v + α<sub>3</sub>w = o.</li>
-<li>Porovnej složky. Každá složka dá jednu rovnici, takže <b>vektory jsou ve sloupcích</b> matice.</li>
-<li>Eliminuj. Pravé strany jsou nuly, nemusíš je psát.</li>
-<li>Počet schodů = počet vektorů → <b>nezávislé</b>. Méně schodů → <b>závislé</b>.</li>
-<li>Napiš závěr slovy.</li>
-</ol></div>
-<p><b>Polynomy</b> se počítají stejně. Porovnávají se koeficienty u stejných mocnin: 3x + 2 je (0, 3, 2) v pořadí x², x, 1. Na nulu u chybějící mocniny se snadno zapomene.</p>
-
-<h2>3. Báze</h2>
-<p>Báze prostoru V jsou vektory, které jsou <b>nezávislé</b> a <b>vytvoří</b> celý V. Stačí zkontrolovat dvě věci:</p>
+<h2>2. Trik: namíchat nulu</h2>
+<p>Z w = u + v plyne u + v − w = (0, 0, 0). Z balíčků, kde je něco zbytečné, jde namíchat <b>samé nuly</b>, i když jsi nějaké balíčky vzal. Proto se ptáme:</p>
+<div class="formula">α₁u + α₂v + α₃w = (0, 0, 0)</div>
+<p>Kolikrát vzít u, v a w, aby vyšly nuly? Počty α<sub>1</sub>, α<sub>2</sub>, α<sub>3</sub> neznáme.</p>
 <ul>
-<li>vektory jsou lineárně nezávislé,</li>
-<li>je jich přesně dim V. Platí <b>dim ℝ<sup>n</sup> = n</b> a <b>dim P<sub>2</sub> = 3</b> (x², x, 1), dim P<sub>3</sub> = 4.</li>
+<li>Vyjde to <b>jen</b> tak, že nevezmeš nic (samé nuly) → <b>nezávislé</b>.</li>
+<li>Vyjde to <b>i jinak</b> → <b>závislé</b>.</li>
 </ul>
-<div class="box trap"><b>Zkratky, které ušetří čas:</b> víc než n vektorů v ℝ<sup>n</sup> je vždy závislých. Méně než n vektorů nikdy není báze ℝ<sup>n</sup>. Je-li mezi vektory nulový, jsou závislé.</div>
+
+<h2>3. Celý výpočet pomalu</h2>
+<p><b>Krok 1. Rovnice.</b> První čísla vektorů dají první rovnici, druhá čísla druhou, třetí třetí:</p>
+<pre class="calc">1α₁ + 1α₂ + 2α₃ = 0
+2α₁ + 3α₂ + 5α₃ = 0
+1α₁ + 0α₂ + 1α₃ = 0</pre>
+<p><b>Krok 2. Matice.</b> Opiš čísla bez písmenek. Všimni si, že <b>u, v, w stojí ve sloupcích</b>. Vpravo jsou nuly a ty se úpravami nezmění, takže je nemusíš psát.</p>
+<p><b>Krok 3. Eliminace.</b></p>
+<pre class="calc">1  1  2
+2  3  5     r₂ − 2r₁
+1  0  1     r₃ − r₁
+
+1  1  2
+0  1  1
+0 −1 −1     r₃ + r₂
+
+1  1  2
+0  1  1
+0  0  0</pre>
+<p><b>Krok 4. Spočítej schody</b>, tedy řádky, kde není samá nula. Jsou <b>2</b>, ale vektory jsou <b>3</b>. Na třetí neznámou nezbyla rovnice, můžeš si ji zvolit, třeba α<sub>3</sub> = 1. Druhý řádek pak dá α<sub>2</sub> = −1 a první α<sub>1</sub> = −1. Šlo to i jinak než samými nulami.</p>
+<p><b>Krok 5. Závěr slovy:</b> Soustava má i nenulové řešení, vektory jsou lineárně závislé.</p>
+<div class="box rule"><b>Na testu stačí porovnat dvě čísla:</b><br>počet schodů = počet vektorů → <b>nezávislé</b><br>počet schodů &lt; počet vektorů → <b>závislé</b></div>
+
+<h2>4. Když jsou místo vektorů polynomy</h2>
+<p>Vypiš čísla před x², před x a číslo bez x, a máš vektor. 3x + 2 je (0, 3, 2), protože x² chybí. Dál je všechno stejné.</p>
+
+<h2>5. Druhá půlka otázky: tvoří bázi?</h2>
+<p><b>Báze</b> je sada, ze které složíš úplně všechno a nic v ní nepřebývá. Musí platit dvě věci:</p>
+<ol>
+<li>vektory jsou <b>nezávislé</b>,</li>
+<li>je jich <b>správný počet</b>. Pro trojice čísel (ℝ<sup>3</sup>) přesně 3, pro čtveřice (ℝ<sup>4</sup>) přesně 4, pro polynomy s x² (P<sub>2</sub>) přesně 3.</li>
+</ol>
+<p>Ten správný počet je <b>dimenze</b>, zapisuje se dim ℝ<sup>3</sup> = 3.</p>
+<table>
+<tr><th>vyšlo</th><th>tvoří bázi?</th></tr>
+<tr><td>závislé</td><td>ne</td></tr>
+<tr><td>nezávislé, ale 3 vektory v ℝ<sup>4</sup></td><td>ne, je jich málo</td></tr>
+<tr><td>nezávislé a 3 vektory v ℝ<sup>3</sup></td><td><b>ano</b></td></tr>
+</table>
+<div class="box trap"><b>Zkratky:</b> čtyři vektory v ℝ<sup>3</sup> jsou závislé vždy (je jich víc než dimenze). Závislé jsou i tehdy, když je jeden z nich samé nuly nebo když je jeden násobkem druhého.</div>
 
 <h2>Řešené příklady ze sbírky</h2>
 <p class="side">Úlohy na testu mají být typově podobné právě těmto. Nejdřív je zkus sám na papír, pak otevři řešení.</p>
@@ -61,9 +96,9 @@ pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--l
 <p class="side"><b>Zdroj:</b> cvičení 6–8 a neřešené příklady k procvičení z webu garanta předmětu (Lineární algebra pro program Informatika, VŠB-TUO, FEI).</p>
 </main>
 
-<script src="../assets/quiz.js?v=7"></script>
-<script src="../assets/la.js?v=7"></script>
-<script src="../assets/vec.js?v=7"></script>
+<script src="../assets/quiz.js?v=8"></script>
+<script src="../assets/la.js?v=8"></script>
+<script src="../assets/vec.js?v=8"></script>
 <script>
 const K=LA.K;
 LA.solved("sol",[

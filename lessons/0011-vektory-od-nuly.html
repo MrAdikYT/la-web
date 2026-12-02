@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vektory od nuly</title>
+<link rel="stylesheet" href="../assets/course.css?v=8">
+<style>
+pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;line-height:1.55;font-size:.92rem;overflow-x:auto}
+.ex{overflow-x:auto}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/la-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">← Menu</a> · <a href="0012-soustavy-od-nuly.html">Základ B: rovnice →</a></nav>
+
+<header class="lesson">
+<div class="kicker">LA · základ A · než začneš test 2</div>
+<h1>Vektory od nuly</h1>
+<p class="lede">Pro toho, kdo slovo vektor slyší poprvé. Stačí umět sčítat a násobit. Na konci budeš rozumět všem slovům, která jsou v zadání testu 2.</p>
+</header>
+
+<h2>1. Vektor je seznam čísel</h2>
+<p>Představ si balíček sladkostí, ve kterém je <b>1 bonbon a 2 lízátka</b>. Zapíšeme ho krátce jako</p>
+<div class="formula">u = (1, 2)</div>
+<p>To je celé. <b>Vektor</b> je seznam čísel v závorce a záleží na jejich pořadí. Písmeno u je jen jeho jméno. Jednotlivým číslům se říká <b>složky</b>: první složka je 1, druhá 2.</p>
+<p>Vektor může mít i víc čísel, třeba (2, −1, 0, 3) má čtyři. Čísla smí být i záporná, u balíčků si to představ jako „vrátím“.</p>
+<table>
+<tr><th>zápis</th><th>čti</th></tr>
+<tr><td class="f">ℝ<sup>2</sup></td><td>všechny možné dvojice čísel</td></tr>
+<tr><td class="f">ℝ<sup>3</sup></td><td>všechny možné trojice čísel</td></tr>
+<tr><td class="f">u ∈ ℝ<sup>3</sup></td><td>u je nějaká trojice čísel (∈ znamená „patří do“)</td></tr>
+<tr><td class="f">o</td><td>nulový vektor, samé nuly: (0, 0) nebo (0, 0, 0). Prázdný balíček.</td></tr>
+</table>
+
+<h2>2. S vektory se dělají jen dvě věci</h2>
+<p><b>Vynásobit číslem.</b> Tři balíčky (1, 2) jsou 3 bonbony a 6 lízátek. Vynásobíš každé číslo:</p>
+<div class="formula">3·(1, 2) = (3·1, 3·2) = (3, 6)</div>
+<p><b>Sečíst.</b> Bonbony k bonbonům, lízátka k lízátkům:</p>
+<pre class="calc">(1, 2) + (3, 1)
+= (1 + 3, 2 + 1)
+= (4, 3)</pre>
+<p>Sčítat jdou jen stejně dlouhé vektory. (1, 2) + (1, 2, 3) nejde.</p>
+
+<h2>3. Lineární kombinace = namíchat z balíčků</h2>
+<p>Máš dva druhy balíčků, u = (1, 2) a v = (3, 1). Vezmeš dvakrát u a jednou v:</p>
+<pre class="calc">2u + 1v = 2·(1, 2) + 1·(3, 1)
+= (2, 4) + (3, 1)
+= (5, 5)</pre>
+<p>Téhle směsi se říká <b>lineární kombinace</b> vektorů u a v. Nic víc v tom není: kolikrát který vzít a sečíst. Číslům 2 a 1 se říká <b>koeficienty</b>.</p>
+<figure style="margin:16px 0;text-align:center">
+<svg viewBox="0 0 330 250" role="img" aria-label="Dvakrát šipka u a jednou šipka v vedou do bodu (5, 5)" style="width:100%;max-width:400px;height:auto">
+<defs>
+<marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--accent)"/></marker>
+<marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--warn)"/></marker>
+</defs>
+<g stroke="var(--line)" stroke-width="1"><path d="M80 220V20"/><path d="M120 220V20"/><path d="M160 220V20"/><path d="M200 220V20"/><path d="M240 220V20"/><path d="M280 220V20"/><path d="M40 180H300"/><path d="M40 140H300"/><path d="M40 100H300"/><path d="M40 60H300"/><path d="M40 20H300"/></g>
+<g stroke="var(--muted)" stroke-width="1.5"><path d="M40 220H310"/><path d="M40 220V10"/></g>
+<g fill="var(--muted)" font-size="12" text-anchor="middle"><text x="80" y="238">1</text><text x="120" y="238">2</text><text x="160" y="238">3</text><text x="200" y="238">4</text><text x="240" y="238">5</text><text x="280" y="238">6</text><text x="26" y="184">1</text><text x="26" y="144">2</text><text x="26" y="104">3</text><text x="26" y="64">4</text><text x="26" y="24">5</text></g>
+<g stroke-width="3" fill="none">
+<path d="M40 220 80 140" stroke="var(--accent)" marker-end="url(#m1)"/>
+<path d="M80 140 120 60" stroke="var(--accent)" marker-end="url(#m1)"/>
+<path d="M120 60 240 20" stroke="var(--warn)" marker-end="url(#m2)"/>
+</g>
+<circle cx="240" cy="20" r="4" fill="var(--ink)"/>
+<g font-size="15" font-weight="700"><text x="72" y="196" fill="var(--accent)">u</text><text x="112" y="116" fill="var(--accent)">u</text><text x="182" y="62" fill="var(--warn)">v</text><text x="250" y="25" fill="var(--ink)">(5, 5)</text></g>
+</svg>
+<figcaption class="side">Vektor jde kreslit i jako šipku: (1, 2) znamená 1 doprava a 2 nahoru. Dvakrát u a pak jednou v skončí v bodě (5, 5).</figcaption>
+</figure>
+<p>Na testu to bývá obráceně. Víš, že chceš dostat (5, 5), a <b>hledáš, kolikrát vzít u a kolikrát v</b>. Neznámé počty se značí řeckým písmenem alfa: α<sub>1</sub> je počet balíčků u, α<sub>2</sub> počet balíčků v. Je to obyčejná neznámá jako x, jen s jiným jménem.</p>
+<pre class="calc">α₁·(1, 2) + α₂·(3, 1) = (5, 5)
+
+bonbony:  1α₁ + 3α₂ = 5
+lízátka:  2α₁ + 1α₂ = 5</pre>
+<p>Jeden řádek pro bonbony, druhý pro lízátka. Vyšly dvě rovnice o dvou neznámých, jejich řešení je α<sub>1</sub> = 2 a α<sub>2</sub> = 1. <b>Přesně na tohle se převede každá úloha testu 2.</b> Jak takové rovnice řešit, je v <a href="0012-soustavy-od-nuly.html">základu B</a>.</p>
+
+<h2>4. Závislé a nezávislé = je tu něco zbytečné?</h2>
+<p>Obchod prodává tři balíčky: u = (1, 2), v = (3, 1) a w = (4, 3). Jenže w = u + v. Balíček w je <b>zbytečný</b>, složíš si ho z ostatních.</p>
+<ul>
+<li>Když jde některý vektor složit z ostatních, jsou vektory <b>lineárně závislé</b>.</li>
+<li>Když nejde složit žádný, jsou <b>lineárně nezávislé</b>.</li>
+</ul>
+<p>Slovo „lineárně“ tu jen připomíná, že se smí násobit čísly a sčítat.</p>
+
+<h2>5. Báze a dimenze = sada bez zbytečností</h2>
+<p><b>Báze</b> je sada vektorů, ze které složíš <b>všechno</b> a <b>nic v ní není navíc</b>. <b>Dimenze</b> (zkratka dim) je počet vektorů v bázi.</p>
+<p>Pro dvojice čísel stačí dva vektory, například (1, 0) a (0, 1): první řídí první číslo, druhý druhé. Proto má ℝ<sup>2</sup> dimenzi 2. Stejně ℝ<sup>3</sup> má dimenzi 3 a ℝ<sup>4</sup> dimenzi 4.</p>
+
+<h2>6. Polynom je přestrojený vektor</h2>
+<p><b>Polynom</b> je výraz jako 4x² + 3x − 1. Důležitá jsou jen čísla před x², před x a číslo bez x. Vypiš je a máš vektor:</p>
+<pre class="calc">4x² + 3x − 1  →  (4, 3, −1)
+4x² − 1       →  (4, 0, −1)
+3x + 2        →  (0, 3, 2)</pre>
+<p>Ve druhém chybí x, ve třetím x². Co chybí, má <b>nulu</b>.</p>
+<p>Dál se počítá úplně stejně jako s balíčky. <b>P<sub>2</sub></b> znamená všechny polynomy, kde je x nejvýš na druhou. Tři čísla, tedy dimenze 3.</p>
+
+<h2 id="slovnicek">7. Slovníček</h2>
+<p>Tabulku nemusíš umět zpaměti. Vrať se k ní, když narazíš na slovo, které nechápeš.</p>
+<table>
+<tr><th>slovo nebo značka</th><th>lidsky</th></tr>
+<tr><td><b>vektor</b> u, v, w</td><td>seznam čísel, balíček</td></tr>
+<tr><td><b>složka</b></td><td>jedno číslo z toho seznamu</td></tr>
+<tr><td>α<sub>1</sub>, α<sub>2</sub> (alfa)</td><td>neznámé číslo: kolikrát vzít 1. a 2. vektor</td></tr>
+<tr><td><b>koeficient</b></td><td>číslo, kterým se něco násobí</td></tr>
+<tr><td><b>lineární kombinace</b></td><td>směs: 2u + 3v</td></tr>
+<tr><td><b>lineárně závislé</b></td><td>některý vektor je zbytečný</td></tr>
+<tr><td><b>lineárně nezávislé</b></td><td>žádný není zbytečný</td></tr>
+<tr><td><b>vektorový prostor</b> V</td><td>všechny vektory jednoho druhu, třeba všechny trojice ℝ<sup>3</sup></td></tr>
+<tr><td><b>báze</b></td><td>nejmenší sada, ze které složíš všechno</td></tr>
+<tr><td><b>dimenze</b>, dim</td><td>kolik vektorů je v bázi</td></tr>
+<tr><td>⟨u, v⟩ <b>obal</b></td><td>všechno, co jde namíchat z u a v</td></tr>
+<tr><td><b>podprostor</b></td><td>menší část prostoru, ze které mícháním nevypadneš ven</td></tr>
+<tr><td><b>homogenní soustava</b></td><td>rovnice, které mají vpravo samé nuly</td></tr>
+<tr><td><b>parametr</b> p, q</td><td>číslo, které si smíš zvolit, jaké chceš</td></tr>
+<tr><td>p ∈ ℝ</td><td>p může být jakékoli číslo</td></tr>
+<tr><td><b>lineární zobrazení</b> A</td><td>stroj: vložíš vektor, vypadne jiný</td></tr>
+<tr><td><b>obraz</b></td><td>co ze stroje vypadne</td></tr>
+<tr><td><b>vzor</b></td><td>co se do stroje vložilo</td></tr>
+</table>
+
+<h2>Kvíz</h2>
+<div id="q1"></div>
+
+<h2>Procvičování: nekonečné příklady</h2>
+<p class="side">U posledního typu klidně zkoušej od oka, čísla jsou malá. Postup s maticí vysvětluje základ B.</p>
+<h3>Spočítej směs</h3>
+<div id="d1"></div>
+<h3>Polynom na čísla</h3>
+<div id="d2"></div>
+<h3>Kolik kterých balíčků?</h3>
+<div id="d3"></div>
+
+<p><b>Dál:</b> <a href="0012-soustavy-od-nuly.html">Rovnice a eliminace od nuly →</a></p>
+</main>
+
+<script src="../assets/quiz.js?v=8"></script>
+<script src="../assets/la.js?v=8"></script>
+<script src="../assets/vec.js?v=8"></script>
+<script>
+Quiz.mount("q1",LA.mix([
+ {q:"Kolik je 3·(2, −1)?",a:["(6, −3)","(6, −1)","(5, 2)"],ok:0,why:"Násobí se každé číslo v závorce."},
+ {q:"Kolik je (1, 4) + (2, −3)?",a:["(3, 1)","(3, 7)","4"],ok:0,why:"První k prvnímu, druhé k druhému: 1 + 2 = 3, 4 − 3 = 1. Výsledek je zase vektor."},
+ {q:"Co znamená 2u + 3v?",a:["dvakrát vektor u plus třikrát vektor v","vektor u na druhou a v na třetí","pět vektorů u"],ok:0,why:"To je lineární kombinace s koeficienty 2 a 3."},
+ {q:"u = (1, 1), v = (2, 0), w = (3, 1). Jsou závislé?",a:["ano, w = u + v","ne, všechny jsou různé","nejde poznat"],ok:0,why:"(1, 1) + (2, 0) = (3, 1), w je tedy zbytečný."},
+ {q:"Polynom 5x² − 2x zapsaný jako vektor (x², x, číslo bez x):",a:["(5, −2, 0)","(5, −2)","(5, 0, −2)"],ok:0,why:"Číslo bez x chybí, proto 0 na konci."},
+ {q:"Co je α<sub>1</sub>?",a:["neznámé číslo, kolikrát vzít první vektor","první vektor","úhel"],ok:0,why:"Je to obyčejná neznámá jako x."}
+]));
+LA.mount("d1",LA.G.zKomb);
+LA.mount("d2",LA.G.zPoly);
+LA.mount("d3",LA.G.zBal);
+</script>
+</body>
+</html>

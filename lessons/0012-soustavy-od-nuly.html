@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rovnice a eliminace od nuly</title>
+<link rel="stylesheet" href="../assets/course.css?v=8">
+<style>
+pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;line-height:1.55;font-size:.92rem;overflow-x:auto}
+.ex{overflow-x:auto}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/la-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">← Menu</a> · <a href="0011-vektory-od-nuly.html">← Základ A: vektory</a> · <a href="0006-linearni-zavislost-baze.html">Závislost a báze →</a></nav>
+
+<header class="lesson">
+<div class="kicker">LA · základ B · než začneš test 2</div>
+<h1>Rovnice a eliminace od nuly</h1>
+<p class="lede">Jediný výpočet, který na test 2 potřebuješ. Ukážeme ho pomalu na třech rovnicích, pak se podíváme, co znamená řádek samých nul.</p>
+</header>
+
+<h2>1. Co chceme</h2>
+<p>Najít čísla x, y, z, která splní všechny tři rovnice najednou:</p>
+<pre class="calc"> x +  y +  z = 6
+ x + 2y + 3z = 14
+2x +  y −  z = 1</pre>
+<p>V jedné rovnici jsou tři neznámé, to samo spočítat nejde. Trik je <b>zbavovat se neznámých</b>, až v poslední rovnici zbyde jediná. Tomu se říká <b>Gaussova eliminace</b>.</p>
+
+<h2>2. Matice = rovnice bez písmenek</h2>
+<p>Písmenka se jen opisují, tak je vynecháme a necháme čísla. Tabulce čísel se říká <b>matice</b>. Svislá čára je místo rovnítka.</p>
+<pre class="calc">x  y  z
+1  1  1 | 6
+1  2  3 | 14
+2  1 −1 | 1</pre>
+<p>První sloupec patří x, druhý y, třetí z. Když neznámá v rovnici chybí, napíše se 0.</p>
+
+<h2>3. Co se smí s řádky dělat</h2>
+<p>Řádek je rovnice. Řešení se nezmění, když:</p>
+<ul>
+<li>dva řádky <b>prohodíš</b>,</li>
+<li>celý řádek <b>vynásobíš nebo vydělíš</b> číslem (jen ne nulou),</li>
+<li>k řádku <b>přičteš nebo od něj odečteš</b> jiný řádek, klidně několikrát.</li>
+</ul>
+<p>Zápis <span class="f">r<sub>2</sub>: r<sub>2</sub> − r<sub>1</sub></span> čti: do druhého řádku napiš druhý řádek minus první řádek. Znak <b>~</b> mezi maticemi znamená „po úpravě je z toho“.</p>
+
+<h2>4. Cíl: schody</h2>
+<p>Chceme vlevo dole samé nuly, aby čísla tvořila schody.</p>
+<p><b>Krok 1. Vynuluj první sloupec pod jedničkou.</b></p>
+<pre class="calc">r₂ − r₁:   1−1  2−1  3−1 | 14−6
+         =  0    1    2  |  8
+
+r₃ − 2r₁:  2−2  1−2 −1−2 | 1−12
+         =  0   −1   −3  | −11
+
+1  1  1 | 6
+0  1  2 | 8
+0 −1 −3 | −11</pre>
+<p>Proč 2r<sub>1</sub>? Ve třetím řádku byla na začátku dvojka, a aby zmizela, musíš odečíst dvakrát jedničku.</p>
+<p><b>Krok 2. Vynuluj druhý sloupec pod druhým schodem.</b> K tomu použij druhý řádek, první už nech být.</p>
+<pre class="calc">r₃ + r₂:   0  −1+1  −3+2 | −11+8
+         = 0    0    −1  | −3
+
+1  1  1 | 6
+0  1  2 | 8
+0  0 −1 | −3</pre>
+
+<h2>5. Odspodu nahoru</h2>
+<p>Teď řádky přečti zase jako rovnice a začni tou poslední. Tomu se říká <b>zpětné dosazení</b>.</p>
+<pre class="calc">3. řádek:  −z = −3        → z = 3
+2. řádek:  y + 2·3 = 8    → y = 2
+1. řádek:  x + 2 + 3 = 6  → x = 1</pre>
+<p><b>Zkouška:</b> dosaď do původní třetí rovnice: 2·1 + 2 − 3 = 1. Sedí.</p>
+
+<h2>6. Když vyjde řádek nul</h2>
+<table>
+<tr><th>poslední řádek</th><th>jako rovnice</th><th>co to znamená</th></tr>
+<tr><td class="f">0 0 2 | 6</td><td>2z = 6</td><td>normální, <b>jedno řešení</b></td></tr>
+<tr><td class="f">0 0 0 | 5</td><td>0 = 5</td><td>nesmysl, <b>žádné řešení</b></td></tr>
+<tr><td class="f">0 0 0 | 0</td><td>0 = 0</td><td>pravda, ale nic neříká. Rovnice je navíc, zbylo jich míň než neznámých, <b>nekonečně mnoho řešení</b></td></tr>
+</table>
+
+<h2>7. Parametr: číslo, které si zvolíš</h2>
+<p>Po eliminaci zbylo:</p>
+<pre class="calc">1  2  1 | 4      x + 2y + z = 4
+0  1 −1 | 1          y − z = 1
+0  0  0 | 0</pre>
+<p>Dvě rovnice, tři neznámé. <b>Schod</b> je první nenulové číslo v řádku. Tady je schod u x a u y, ale u z žádný není. Takovou neznámou si smíš zvolit. Aby to platilo pro všechny volby najednou, napíšeme místo čísla písmeno <b>p</b>, kterému se říká <b>parametr</b>:</p>
+<pre class="calc">z = p
+y − p = 1             → y = 1 + p
+x + 2(1 + p) + p = 4  → x = 2 − 3p</pre>
+<p>Každé p dá jedno řešení. Pro p = 0 je to (2, 1, 0), pro p = 1 je to (−1, 2, 1).</p>
+<div class="box rule"><b>Kolik parametrů?</b> Počet neznámých minus počet nenulových řádků. Tady 3 − 2 = 1.</div>
+
+<h2>Kvíz</h2>
+<div id="q1"></div>
+
+<h2>Procvičování: nekonečné příklady</h2>
+<p class="side">Začni prvním typem, dokud nepůjde sám od sebe. Počítej na papír a po každém kroku zkontroluj znaménka.</p>
+<h3>Dvě rovnice, dvě neznámé</h3>
+<div id="d1"></div>
+<h3>Tři rovnice, jedno řešení</h3>
+<div id="d2"></div>
+<h3>Jedno, žádné, nebo nekonečně mnoho?</h3>
+<div id="d3"></div>
+
+<p><b>Dál:</b> <a href="0006-linearni-zavislost-baze.html">Závislost a báze →</a></p>
+</main>
+
+<script src="../assets/quiz.js?v=8"></script>
+<script src="../assets/la.js?v=8"></script>
+<script src="../assets/vec.js?v=8"></script>
+<script>
+Quiz.mount("q1",LA.mix([
+ {q:"Rovnice 2x − z = 5 (neznámé x, y, z) je v matici řádek:",a:["2 0 −1 | 5","2 −1 | 5","2 −1 0 | 5"],ok:0,why:"y chybí, proto je na jeho místě 0."},
+ {q:"r<sub>1</sub> = (1 2 | 3), r<sub>2</sub> = (3 7 | 10). Kolik je r<sub>2</sub> − 3r<sub>1</sub>?",a:["0 1 | 1","2 5 | 7","0 1 | 7"],ok:0,why:"3 − 3 = 0, 7 − 6 = 1, 10 − 9 = 1."},
+ {q:"Poslední řádek je 0 0 0 | 7. Kolik má soustava řešení?",a:["žádné","jedno","nekonečně mnoho"],ok:0,why:"Řádek říká 0 = 7."},
+ {q:"Poslední řádek je 0 0 4 | 8. Kolik je třetí neznámá?",a:["2","8","4"],ok:0,why:"4z = 8, takže z = 2."},
+ {q:"4 neznámé, po eliminaci 2 nenulové řádky. Kolik je parametrů?",a:["2","4","1"],ok:0,why:"4 − 2 = 2."}
+]));
+LA.mount("d1",LA.G.zBal);
+LA.mount("d2",LA.G.gaussUnique);
+LA.mount("d3",LA.G.gaussType);
+</script>
+</body>
+</html>

@@ -29,6 +29,12 @@
       s+=s?(a<0?' − ':' + ')+b:(a<0?'−':'')+b;});
     return s||'o';
   }
+  /* číslo plus parametry, například 3 − 2p */
+  const ex=(c,ks,pn)=>{let s=near(c,0)?'':n2(c);ks.forEach((a,i)=>{if(near(a,0))return;const t=cs([Math.abs(a)],[pn[i]]);s+=s?(a<0?' − ':' + ')+t:(a<0?'−':'')+t;});return s||'0';};
+  /* zpětné dosazení řádek po řádku odspodu; c = čísla, N = vektory u parametrů pn */
+  const back=(g,names,c,N,pn)=>'<div class="bk">'+g.piv.map((j,i)=>{const w=g.W[i],k=names.length;
+    return `<div>${cs(w.slice(0,k),names)} = ${w.length>k?n2(w[k]):0}<span> → ${names[j]} = <b>${ex(c[j],(N||[]).map(v=>v[j]),pn||[])}</b></span></div>`;}).reverse().join('')+'</div>';
+  const UP='Každý řádek poslední matice je zase rovnice. Řeš je odspodu a to, co už znáš, dosazuj výš:';
   const heads=n=>[...Array(n)].map((_,i)=>{const d=n-1-i;return d===0?'1':d===1?'x':`x<sup>${d}</sup>`;});
 
   /* ---------- výpočty ---------- */
@@ -80,9 +86,9 @@
     const sp=poly?`P<sub>${n-1}</sub>`:`ℝ<sup>${n}</sup>`,kind=poly?'polynomy':'vektory',Kind=poly?'Polynomy':'Vektory';
     const A=toF(T(V)),g=gauss(A,0),nz=dep?nulls(T(V))[0]:null;
     const list=V.map((v,i)=>poly?`${names[i]}(x) = ${ps(v)}`:`${names[i]} = ${vs(v)}`).join(', ');
-    let sol=`<b>1.</b> Napiš rovnici ${names.map((s,i)=>al(i)+s).join(' + ')} = o a porovnej ${poly?'koeficienty u stejných mocnin x':'složky'}:${eqs(A,A.map(()=>F(0)),names.map((_,i)=>al(i)))}<b>2.</b> Gaussova eliminace. Pravá strana jsou samé nuly, psát se nemusí:${showSteps(g.steps,0)}`;
-    if(dep)sol+=`<b>3.</b> Schodů je ${rk}, neznámých ${k}, takže existuje i nenulové řešení, například ${names.map((_,i)=>`${al(i)} = ${n2(nz[i])}`).join(', ')}. To znamená ${cs(nz,names)} = o. ${Kind} jsou <b>lineárně závislé</b>, takže bázi netvoří.`;
-    else sol+=`<b>3.</b> Schodů je ${rk}, stejně jako neznámých. Jediné řešení je ${names.map((_,i)=>al(i)).join(' = ')} = 0, ${kind} jsou <b>lineárně nezávislé</b>. `+(bas?`Je jich ${k} a dim ${sp} = ${n}, takže <b>tvoří bázi</b> ${sp}.`:`Je jich ale jen ${k} a dim ${sp} = ${n}, takže <b>bázi ${sp} netvoří</b>.`);
+    let sol=`<b>1.</b> Napiš rovnici ${names.map((s,i)=>al(i)+s).join(' + ')} = o a porovnej ${poly?'čísla u stejných mocnin x (nejvyšší mocnina dá první rovnici)':'složky (první čísla vektorů dají první rovnici, druhá druhou)'}:${eqs(A,A.map(()=>F(0)),names.map((_,i)=>al(i)))}<b>2.</b> Gaussova eliminace. Pravá strana jsou samé nuly, psát se nemusí:${showSteps(g.steps,0)}`;
+    if(dep)sol+=`<b>3.</b> Nenulových řádků (schodů) je ${rk}, neznámých ${k}. Rovnic je míň než neznámých, takže ${k-rk===1?'jednu neznámou si můžeš zvolit':'některé neznámé si můžeš zvolit'}: ${[...Array(k).keys()].filter(j=>!g.piv.includes(j)).map(j=>`${al(j)} = ${n2(nz[j])}`).join(', ')}. Zbytek dopočítej odspodu:${back(g,names.map((_,i)=>al(i)),nz)}Našlo se řešení, ve kterém nejsou samé nuly. To znamená ${cs(nz,names)} = o. ${Kind} jsou <b>lineárně závislé</b>, takže bázi netvoří.`;
+    else sol+=`<b>3.</b> Nenulových řádků (schodů) je ${rk}, stejně jako neznámých. Odspodu vychází jedna nula za druhou:${back(g,names.map((_,i)=>al(i)),names.map(()=>0))}Jediné řešení je ${names.map((_,i)=>al(i)).join(' = ')} = 0, ${kind} jsou <b>lineárně nezávislé</b>. `+(bas?`Je jich ${k} a dim ${sp} = ${n}, takže <b>tvoří bázi</b> ${sp}.`:`Je jich ale jen ${k} a dim ${sp} = ${n}, takže <b>bázi ${sp} netvoří</b>.`);
     return {q:`Zjistěte výpočtem, zda jsou ${kind} z prostoru ${sp} lineárně závislé, nebo nezávislé: ${list}. Tvoří bázi ${sp}?`,
       parts:[{fields:[
         {label:`${kind} jsou`,options:[['n','lineárně nezávislé'],['z','lineárně závislé']],check:x=>x===(dep?'z':'n')},
@@ -93,9 +99,9 @@
     const k=V.length,n=t.length,names=(poly?['q','r','s']:['u','v','w']).slice(0,k),tn=poly?'p':'x',c=solve(V,t);
     const A=toF(T(V)),b=t.map(fromNum),g=gauss(A.map((w,i)=>w.concat([b[i]])),1),kind=poly?'polynom':'vektor',sp=poly?`P<sub>${n-1}</sub>`:`ℝ<sup>${n}</sup>`;
     const show=(nm,v)=>poly?`${nm}(x) = ${ps(v)}`:`${nm} = ${vs(v)}`;
-    let sol=`<b>1.</b> Hledej koeficienty, aby ${tn} = ${names.map((s,i)=>al(i)+s).join(' + ')}. Porovnej ${poly?'koeficienty u stejných mocnin x':'složky'}:${eqs(A,b,names.map((_,i)=>al(i)))}<b>2.</b> Gaussova eliminace:${showSteps(g.steps,1)}`;
-    sol+=c?`<b>3.</b> Zpětným dosazením ${names.map((_,i)=>`${al(i)} = ${n2(c[i])}`).join(', ')}. Tedy <b>${tn} = ${cs(c,names)}</b>. Zkouška: dosaď a sečti.`
-      :`<b>3.</b> Vyšel řádek, kde jsou vlevo samé nuly a vpravo nenulové číslo. Soustava nemá řešení, ${kind} ${tn} <b>není</b> lineární kombinací.`;
+    let sol=`<b>1.</b> Hledej koeficienty, aby ${tn} = ${names.map((s,i)=>al(i)+s).join(' + ')}. Porovnej ${poly?'čísla u stejných mocnin x (nejvyšší mocnina dá první rovnici)':'složky (první čísla vektorů dají první rovnici, druhá druhou)'}:${eqs(A,b,names.map((_,i)=>al(i)))}<b>2.</b> Gaussova eliminace:${showSteps(g.steps,1)}`;
+    sol+=c?`<b>3.</b> ${UP}${back(g,names.map((_,i)=>al(i)),c)}Tedy <b>${tn} = ${cs(c,names)}</b>. Zkouška: dosaď a sečti.`
+      :`<b>3.</b> Vyšel řádek, kde jsou vlevo samé nuly a vpravo nenulové číslo. Takový řádek říká 0 = něco jiného než 0, a to nejde. Soustava nemá řešení, ${kind} ${tn} <b>není</b> lineární kombinací.`;
     return {q:`V prostoru ${sp} rozhodněte, zda je ${kind} ${show(tn,t)} lineární kombinací ${poly?'polynomů':'vektorů'} ${V.map((v,i)=>show(names[i],v)).join(', ')}. Pokud ano, vyjádřete ho.`,
       parts:[{fields:[{label:`${kind} ${tn} lineární kombinací`,options:[['a','je'],['e','není']],check:x=>x===(c?'a':'e')}]
         .concat(names.map((s,i)=>({label:`koeficient u ${s}:`,check:(x,all)=>c?near(num(x),c[i]):(!String(x).trim()&&all[0]==='e')})))}],
@@ -117,7 +123,7 @@
     return {q:(set?`Najděte bázi a dimenzi vektorového prostoru V všech vektorů x ∈ ℝ<sup>${n}</sup>, pro které platí`:'Určete bázi a dimenzi podprostoru řešení homogenní soustavy')+eqs(Af,z),
       parts:[{fields:[{label:'dimenze =',check:x=>num(x)===d}]},{label:'báze (jeden vektor na řádek):',vec:{n,rows:Math.min(n-1,3)},judge:judgeBasis(d,v=>A.every(w=>near(w.reduce((s,a,j)=>s+a*v[j],0),0)))}],
       hint:'Uzná se každá správná báze, i násobky. Nepotřebné řádky nech prázdné.',
-      sol:`<b>1.</b> Eliminace matice soustavy (pravé strany jsou nuly):${showSteps(g.steps,0)}<b>2.</b> Neznámých je ${n}, nenulových řádků ${g.piv.length}. <b>Dimenze = ${n} − ${g.piv.length} = ${d}</b> a právě tolik je parametrů: ${fr.map((j,i)=>`x<sub>${j+1}</sub> = ${pn[i]}`).join(', ')}.<br><b>3.</b> Zpětným dosazením vyjádři ostatní neznámé a řešení rozděl podle parametrů:<br>x = ${R.map((v,i)=>pn[i]+'·'+vs(v)).join(' + ')}.<br>Vektory u parametrů tvoří bázi${changed?' (zlomků se zbavíš vynásobením)':''}: <b>${N.map(vs).join(', ')}</b>. Zkouška: každý vektor dosaď do všech rovnic, musí vyjít 0.`};
+      sol:`<b>1.</b> Eliminace matice soustavy (pravé strany jsou nuly):${showSteps(g.steps,0)}<b>2.</b> Neznámých je ${n}, nenulových řádků ${g.piv.length}. <b>Dimenze = ${n} − ${g.piv.length} = ${d}</b> a právě tolik je parametrů: ${fr.map((j,i)=>`x<sub>${j+1}</sub> = ${pn[i]}`).join(', ')}.<br><b>3.</b> ${UP}${back(g,[...Array(n)].map((_,j)=>`x<sub>${j+1}</sub>`),Array(n).fill(0),R,pn)}<b>4.</b> Napiš výsledky vedle sebe jako jeden vektor a rozděl ho podle parametrů:<br>x = ${R.map((v,i)=>pn[i]+'·'+vs(v)).join(' + ')}.<br>Vektory u parametrů tvoří bázi${changed?' (zlomků se zbavíš vynásobením)':''}: <b>${N.map(vs).join(', ')}</b>. Zkouška: každý vektor dosaď do všech rovnic, musí vyjít 0.`};
   };
 
   /* B = vektory báze, I = jejich obrazy, u = hledáme obraz, w = hledáme vzor */
@@ -130,7 +136,7 @@
       const c=solve(B,u),y=ap(u),Ab=T(toF(B)),bb=u.map(fromNum),g=gauss(Ab.map((x,i)=>x.concat([bb[i]])),1);
       q+=`<br>${two?'a) ':''}Určete obraz ${poly?'polynomu':'vektoru'} ${f(u)}.`;
       parts.push({label:`${two?'a) ':''}obraz:`,vec:{n:m,rows:1,names:['']},judge:V=>[!!V[0]&&V[0].every((x,j)=>near(x,y[j]))]});
-      sol+=`${two?'<b>a) Obraz.</b> ':''}Vyjádři ${f(u)} jako lineární kombinaci ${poly?'polynomů':'vektorů'}, jejichž obrazy znáš:${eqs(Ab,bb,an)}${showSteps(g.steps,1)}${c.map((x,i)=>`${al(i)} = ${n2(x)}`).join(', ')}. Se stejnými koeficienty sečti obrazy:<br>${Af(u)} = ${c.map((x,i)=>`${par(x)}·${vs(I[i])}`).join(' + ')} = <b>${vs(y)}</b>.<br>`;}
+      sol+=`${two?'<b>a) Obraz.</b> ':''}Vyjádři ${f(u)} jako lineární kombinaci ${poly?'polynomů':'vektorů'}, jejichž obrazy znáš:${eqs(Ab,bb,an)}${showSteps(g.steps,1)}${UP}${back(g,an,c)}Se stejnými čísly α sečti obrazy:<br>${Af(u)} = ${c.map((x,i)=>`${par(x)}·${vs(I[i])}`).join(' + ')} = <b>${vs(y)}</b>.<br>`;}
     if(w){
       const Iw=T(toF(I)),bw=w.map(fromNum),g=gauss(Iw.map((x,i)=>x.concat([bw[i]])),1),a0=solve(I,w),x0=lc(a0,B),N=nullsRaw(T(I)),ker=N.map(a=>lc(a,B));
       q+=`<br>${two?'b) ':''}Nalezněte ${ker.length?'všechny vzory':'vzor'} vektoru ${vs(w)}.`;
@@ -140,8 +146,8 @@
       sol+=`${two?'<br><b>b) Vzor.</b> ':''}Vyjádři ${vs(w)} jako lineární kombinaci <b>obrazů</b>:${eqs(Iw,bw,an)}${showSteps(g.steps,1)}`;
       if(ker.length){
         const fr=[...Array(n).keys()].find(j=>!g.piv.includes(j)),kz=N[0];
-        sol+=`Neznámých je víc než rovnic, volíme ${al(fr)} = p: ${a0.map((x,i)=>`${al(i)} = ${near(kz[i],0)?n2(x):near(x,0)?cs([kz[i]],['p']):n2(x)+(kz[i]<0?' − ':' + ')+cs([Math.abs(kz[i])],['p'])}`).join(', ')}.<br>Se stejnými koeficienty sečti ${poly?'původní polynomy':'původní vektory'} ${B.map(f).join(', ')}. Část bez p dá x<sub>0</sub>, část s p dá k:<br><b>x = ${f(x0)} + p·${poly?`(${f(ker[0])})`:f(ker[0])}, p ∈ ℝ</b>.<br>k se zobrazí na nulový vektor (je z jádra), proto se dá přičíst libovolný jeho násobek. Zkouška: obraz x<sub>0</sub> je ${vs(w)}.`;
-      }else sol+=`${a0.map((x,i)=>`${al(i)} = ${n2(x)}`).join(', ')}. Se stejnými koeficienty sečti původní vektory: x = ${a0.map((x,i)=>`${par(x)}·${f(B[i])}`).join(' + ')} = <b>${f(x0)}</b>.`;}
+        sol+=`Neznámých je víc než rovnic, jednu si proto zvol pomocí parametru p: ${al(fr)} = ${ex(a0[fr],[kz[fr]],['p'])}.${near(kz[fr],1)?'':' (Číslo u p je zvolené tak, aby nevyšly zlomky.)'} Zbytek dopočítej odspodu:${back(g,an,a0,[kz],['p'])}Se stejnými čísly α sečti ${poly?'původní polynomy':'původní vektory'} ${B.map(f).join(', ')}. Část bez p dá x<sub>0</sub>, část s p dá k:<br><b>x = ${f(x0)} + p·${poly?`(${f(ker[0])})`:f(ker[0])}, p ∈ ℝ</b>.<br>Stroj A udělá z vektoru k samé nuly (říká se, že k je z jádra), proto jde přičíst jakýkoli jeho násobek a výsledek se nezmění. Zkouška: obraz x<sub>0</sub> je ${vs(w)}.`;
+      }else sol+=`${UP}${back(g,an,a0)}Se stejnými čísly α sečti původní vektory: x = ${a0.map((x,i)=>`${par(x)}·${f(B[i])}`).join(' + ')} = <b>${f(x0)}</b>.`;}
     return {q,parts,sol};
   };
 
@@ -191,6 +197,20 @@
   G.obraz=()=>mapTask(pick(['R2','R3','R3','P']),'u');
   G.vzor=()=>mapTask(pick(['R2','R3','P']),'w');
   G.obrazVzor=()=>mapTask(pick(['P','P','R3']),'uw');
+
+  /* rozcvička k základům */
+  G.zKomb=()=>{const n=pick([2,3,3]),u=rv(n,5),v=rv(n,5),a=rnz(-3,4),b=rnz(-3,4),y=lc([a,b],[u,v]),m=(k,w)=>vs(w.map(x=>k*x+0));
+    return {q:`u = ${vs(u)}, v = ${vs(v)}. Spočítej ${cs([a,b],['u','v'])}.`,parts:[{label:'výsledek:',vec:{n,rows:1,names:['']},judge:V=>[!!V[0]&&V[0].every((x,j)=>near(x,y[j]))]}],
+      sol:`Nejdřív každý vektor vynásob jeho číslem:<br>${n2(a)} krát ${vs(u)} = ${m(a,u)}<br>${n2(b)} krát ${vs(v)} = ${m(b,v)}<br>Pak sečti první čísla, druhá čísla${n>2?', třetí čísla':''}:<br>${m(a,u)} + ${m(b,v)} = <b>${vs(y)}</b>`};};
+  G.zPoly=()=>{let c;do{c=rv(3,6);if(Math.random()<.5)c[r(0,2)]=0;}while(c.filter(x=>x).length<2);
+    return {q:`Zapiš polynom ${ps(c)} jako trojici čísel v pořadí x², x, číslo bez x.`,parts:[{vec:{n:3,rows:1,names:[''],heads:heads(3)},judge:V=>[!!V[0]&&V[0].every((x,j)=>near(x,c[j]))]}],
+      sol:`Před x² je ${n2(c[0])}, před x je ${n2(c[1])}, bez x je ${n2(c[2])}. ${c.includes(0)?'Co v polynomu chybí, má nulu. ':''}Výsledek: <b>${vs(c)}</b>`};};
+  G.zBal=()=>{for(;;){const u=[r(1,4),r(0,4)],v=[r(0,4),r(1,4)],c=[r(1,4),r(1,4)];if(rank([u,v])<2)continue;const t=lc(c,[u,v]),A=toF(T([u,v])),g=gauss(A.map((w,i)=>w.concat([F(t[i])])),1),an=[al(0),al(1)];
+    return {q:`Balíček u = ${vs(u)} a balíček v = ${vs(v)}, čísla znamenají (bonbony, lízátka). Kolik kterých balíčků dá dohromady ${vs(t)}?`,
+      parts:[{fields:[{label:'kolikrát u:',check:x=>near(num(x),c[0])},{label:'kolikrát v:',check:x=>near(num(x),c[1])}]}],
+      sol:`α<sub>1</sub> je počet balíčků u, α<sub>2</sub> počet balíčků v. První rovnice počítá bonbony, druhá lízátka:${eqs(A,t.map(x=>F(x)),an)}Totéž v matici a eliminace:${showSteps(g.steps,1)}${UP}${back(g,an,c)}Zkouška: ${c[0]}·${vs(u)} + ${c[1]}·${vs(v)} = ${vs(t)}`};}};
+
+  const st=document.createElement('style');st.textContent='.bk{margin:6px 0 10px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0}.bk span{white-space:nowrap}';document.head.appendChild(st);
 
   /* řešené příklady ze sbírky */
   function solved(id,list){
