@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lineární závislost, nezávislost a báze</title>
+<link rel="stylesheet" href="../assets/course.css?v=7">
+<style>
+pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;line-height:1.6;overflow-x:auto}
+.ex{overflow-x:auto}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/la-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">← Menu</a> · <a href="0007-linearni-kombinace.html">Lineární kombinace →</a> · <a href="../reference/tahak-2.html">Tahák</a></nav>
+
+<header class="lesson">
+<div class="kicker">LA · test 2 · oblast 1 (3 body)</div>
+<h1>Lineární závislost, nezávislost a báze</h1>
+<p class="lede">Rozhodnout výpočtem, jestli jsou vektory nebo polynomy lineárně závislé, a jestli tvoří bázi. Vždy to je jedna homogenní soustava.</p>
+</header>
+
+<h2>1. O co jde</h2>
+<p>Vektory v<sub>1</sub>, …, v<sub>k</sub> jsou <b>lineárně nezávislé</b>, když rovnice</p>
+<div class="formula">α<sub>1</sub>v<sub>1</sub> + α<sub>2</sub>v<sub>2</sub> + … + α<sub>k</sub>v<sub>k</sub> = o</div>
+<p>má <b>jediné</b> řešení α<sub>1</sub> = … = α<sub>k</sub> = 0. Když má i nenulové řešení, jsou <b>závislé</b>: některý vektor jde složit z ostatních.</p>
+
+<h2>2. Postup na test</h2>
+<div class="box rule"><ol>
+<li>Napiš rovnici α<sub>1</sub>u + α<sub>2</sub>v + α<sub>3</sub>w = o.</li>
+<li>Porovnej složky. Každá složka dá jednu rovnici, takže <b>vektory jsou ve sloupcích</b> matice.</li>
+<li>Eliminuj. Pravé strany jsou nuly, nemusíš je psát.</li>
+<li>Počet schodů = počet vektorů → <b>nezávislé</b>. Méně schodů → <b>závislé</b>.</li>
+<li>Napiš závěr slovy.</li>
+</ol></div>
+<p><b>Polynomy</b> se počítají stejně. Porovnávají se koeficienty u stejných mocnin: 3x + 2 je (0, 3, 2) v pořadí x², x, 1. Na nulu u chybějící mocniny se snadno zapomene.</p>
+
+<h2>3. Báze</h2>
+<p>Báze prostoru V jsou vektory, které jsou <b>nezávislé</b> a <b>vytvoří</b> celý V. Stačí zkontrolovat dvě věci:</p>
+<ul>
+<li>vektory jsou lineárně nezávislé,</li>
+<li>je jich přesně dim V. Platí <b>dim ℝ<sup>n</sup> = n</b> a <b>dim P<sub>2</sub> = 3</b> (x², x, 1), dim P<sub>3</sub> = 4.</li>
+</ul>
+<div class="box trap"><b>Zkratky, které ušetří čas:</b> víc než n vektorů v ℝ<sup>n</sup> je vždy závislých. Méně než n vektorů nikdy není báze ℝ<sup>n</sup>. Je-li mezi vektory nulový, jsou závislé.</div>
+
+<h2>Řešené příklady ze sbírky</h2>
+<p class="side">Úlohy na testu mají být typově podobné právě těmto. Nejdřív je zkus sám na papír, pak otevři řešení.</p>
+<div id="sol"></div>
+
+<h2>Kvíz</h2>
+<div id="q1"></div>
+
+<h2>Procvičování: nekonečné příklady</h2>
+<p class="side">Hodnoty se mění. Zlomky piš jako 3/5. Počítej na papír, jako na testu.</p>
+<h3>Vektory</h3>
+<div id="d1"></div>
+<h3>Polynomy</h3>
+<div id="d2"></div>
+
+<p class="side"><b>Zdroj:</b> cvičení 6–8 a neřešené příklady k procvičení z webu garanta předmětu (Lineární algebra pro program Informatika, VŠB-TUO, FEI).</p>
+</main>
+
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/la.js?v=7"></script>
+<script src="../assets/vec.js?v=7"></script>
+<script>
+const K=LA.K;
+LA.solved("sol",[
+ ['Sbírka, téma 6, příklad 1a',K.dep([[2,-1,0,3],[1,2,5,-4],[7,-1,5,8]])],
+ ['Sbírka, téma 6, příklad 1b',K.dep([[1,2,-2,0],[3,4,-1,1],[1,5,7,0],[-2,3,3,-2]])],
+ ['Sbírka, téma 6, příklad 2a',K.dep([[0,3,2],[1,-3,-1],[-1,3,3]],true)],
+ ['Sbírka, téma 6, příklad 2b',K.dep([[2,-2,2],[-1,-2,1],[0,-6,4]],true)],
+ ['Sbírka, téma 6, příklad 2c',K.dep([[1,1,1],[2,-1,-1],[0,-6,-10]],true)]]);
+Quiz.mount("q1",LA.mix([
+ {q:"Homogenní soustava pro α<sub>1</sub>, α<sub>2</sub>, α<sub>3</sub> má po eliminaci 2 schody. Vektory jsou:",a:["lineárně závislé","lineárně nezávislé","báze prostoru"],ok:0,why:"2 schody, 3 neznámé: jedna je volná, existuje nenulové řešení."},
+ {q:"Čtyři vektory v ℝ<sup>3</sup> jsou:",a:["vždy závislé","vždy nezávislé","někdy báze ℝ<sup>3</sup>"],ok:0,why:"Schodů může být nejvýš 3, neznámé jsou 4."},
+ {q:"Tři nezávislé vektory v ℝ<sup>4</sup>:",a:["netvoří bázi ℝ<sup>4</sup>","tvoří bázi ℝ<sup>4</sup>","jsou závislé"],ok:0,why:"Báze ℝ<sup>4</sup> musí mít 4 vektory."},
+ {q:"Dimenze prostoru P<sub>2</sub> (polynomy stupně nejvýš 2) je:",a:["3","2","1"],ok:0,why:"Báze je x², x, 1."},
+ {q:"Polynom 4x² − 1 má v pořadí (x², x, 1) koeficienty:",a:["(4, 0, −1)","(4, −1)","(4, −1, 0)"],ok:0,why:"Chybějící mocnina má koeficient 0."}
+]));
+LA.mount("d1",LA.G.depVec);
+LA.mount("d2",LA.G.depPoly);
+</script>
+</body>
+</html>

@@ -35,6 +35,13 @@
   .md input.ok{border-color:var(--ok);background:var(--ok-soft)}.md input.bad{border-color:var(--bad);background:var(--bad-soft)}
   .md .row1{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
   .md .row1 label{display:flex;gap:6px;align-items:center}
+  .md select{font:inherit;font-size:1rem;padding:7px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+  .md select.ok{border-color:var(--ok);background:var(--ok-soft)}.md select.bad{border-color:var(--bad);background:var(--bad-soft)}
+  .md .vgrid{display:grid;gap:6px;align-items:center;justify-content:start}.md .vgrid input{width:100%;min-width:0;padding:7px 2px}
+  .md .vl,.md .vh{font-size:.9rem;color:var(--muted);text-align:center}
+  .md .mq,.sol .sq{overflow-x:auto}
+  .sol{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:12px 0}
+  .sol .sn{font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:4px}.sol details{margin-top:8px}.sol summary{cursor:pointer;font-weight:600;color:var(--link)}.sol .ss{overflow-x:auto;line-height:1.6;margin-top:8px}
   .md .db{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .md button{font:inherit;font-size:1rem;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
   .md button.p{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -119,8 +126,13 @@
         if(p.label)d.innerHTML=`<div class="ml">${p.label}</div>`;
         if(p.mat){const g=document.createElement('div');g.className='grid';g.style.gridTemplateColumns=`repeat(${p.mat[0].length},auto)`;
           p.mat.forEach((row,i)=>row.forEach((x,j)=>{const inp=document.createElement('input');inp.id=`${id}-${pi}-${i}-${j}`;inp.autocomplete='off';inp.inputMode='text';inp.dataset.k=pi;inp.setAttribute('aria-label',`${p.name||'prvek'} ${i+1},${j+1}`);g.appendChild(inp);}));d.appendChild(g);}
+        else if(p.vec){const g=document.createElement('div');g.className='vgrid';g.style.gridTemplateColumns=`auto repeat(${p.vec.n},minmax(0,4.2em))`;
+          if(p.vec.heads)g.innerHTML='<span></span>'+p.vec.heads.map(h=>`<span class="vh">${h}</span>`).join('');
+          for(let i=0;i<p.vec.rows;i++){const l=document.createElement('span');l.className='vl';l.innerHTML=p.vec.names?p.vec.names[i]:`${i+1}.`;g.appendChild(l);
+            for(let j=0;j<p.vec.n;j++){const inp=document.createElement('input');inp.id=`${id}-${pi}-${i}-${j}`;inp.autocomplete='off';inp.setAttribute('aria-label',`vektor ${i+1}, složka ${j+1}`);g.appendChild(inp);}}
+          d.appendChild(g);}
         else{const w=document.createElement('div');w.className='row1';
-          p.fields.forEach((f,fi)=>{const l=document.createElement('label');l.innerHTML=`<span>${f.label}</span>`;const inp=document.createElement('input');inp.id=`${id}-${pi}-f${fi}`;inp.autocomplete='off';if(f.wide)inp.className='wide';l.appendChild(inp);w.appendChild(l);});d.appendChild(w);}
+          p.fields.forEach((f,fi)=>{const l=document.createElement('label');l.innerHTML=`<span>${f.label}</span>`;const inp=document.createElement(f.options?'select':'input');inp.id=`${id}-${pi}-f${fi}`;if(f.options)inp.innerHTML='<option value="">vyber</option>'+f.options.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');else inp.autocomplete='off';if(f.wide)inp.className='wide';l.appendChild(inp);w.appendChild(l);});d.appendChild(w);}
         root.appendChild(d);});
       if(task.hint){const h=document.createElement('p');h.className='side';h.innerHTML=task.hint;root.appendChild(h);}
       const b=document.createElement('div');b.className='db';
@@ -135,10 +147,13 @@
     function check(silent){let okN=0,all=0;
       task.parts.forEach((p,pi)=>{
         if(p.mat)p.mat.forEach((row,i)=>row.forEach((x,j)=>{const inp=root.querySelector(`#${id}-${pi}-${i}-${j}`);const v=num(inp.value);const ok=!isNaN(v)&&Math.abs(v-val(x))<1e-9;inp.classList.toggle('ok',ok);inp.classList.toggle('bad',!ok);all++;if(ok)okN++;}));
-        else p.fields.forEach((f,fi)=>{const inp=root.querySelector(`#${id}-${pi}-f${fi}`);const ok=f.check(inp.value);inp.classList.toggle('ok',ok);inp.classList.toggle('bad',!ok);all++;if(ok)okN++;});});
+        else if(p.vec){const R=[...Array(p.vec.rows)].map((_,i)=>[...Array(p.vec.n)].map((_,j)=>root.querySelector(`#${id}-${pi}-${i}-${j}`)));
+          const V=R.map(row=>row.every(x=>!x.value.trim())?null:row.map(x=>num(x.value)));
+          p.judge(V).forEach((ok,i)=>{R[i].forEach(x=>{x.classList.toggle('ok',ok===true);x.classList.toggle('bad',ok===false);});if(ok!==null){all++;if(ok)okN++;}});}
+        else p.fields.forEach((f,fi)=>{const inp=root.querySelector(`#${id}-${pi}-f${fi}`);const ok=f.check(inp.value,p.fields.map((_,k)=>root.querySelector(`#${id}-${pi}-f${k}`).value));inp.classList.toggle('ok',ok);inp.classList.toggle('bad',!ok);all++;if(ok)okN++;});});
       const win=okN===all;
       if(!opt.exam){if(!checked){tries++;if(win)good++;checked=true;}root.querySelector('.dc').textContent=cnt();}
-      if(!silent){if(win)show(true);else{const s=root.querySelector('.ds');s.hidden=false;s.innerHTML=`<b>Správně ${okN} z ${all} políček.</b> Červená oprav, nebo klikni na „Ukázat postup“.`;}}
+      if(!silent){if(win)show(true);else{const s=root.querySelector('.ds');s.hidden=false;s.innerHTML=`<b>Správně ${okN} z ${all} odpovědí.</b> Červená oprav, nebo klikni na „Ukázat postup“.`;}}
       return okN/all;}
     function show(win){const s=root.querySelector('.ds');s.hidden=false;s.innerHTML=(win?'<b>Správně.</b><br>':'')+task.sol;}
     next();api.check=check;api.show=show;api.next=next;return api;
@@ -226,5 +241,5 @@
       sol:`Stejnou úpravu proveď na jednotkové matici I: změní se jen ${i+1}. řádek. E = ${M(E)}`};};
 
   const mix=list=>{const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};return list.map(x=>{const o=sh(x.a.map((_,i)=>i));return {q:x.q,a:o.map(i=>x.a[i]),ok:o.indexOf(x.ok),why:x.why};});};
-  window.LA={mix,F,fs,fh,M,mount,G,gauss,showSteps,eqs,inv,mm};
+  window.LA={num,fromNum,val,mix,F,fs,fh,M,mount,G,gauss,showSteps,eqs,inv,mm};
 })();

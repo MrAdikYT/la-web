@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lineární zobrazení: obraz a vzor</title>
+<link rel="stylesheet" href="../assets/course.css?v=7">
+<style>
+pre.calc{font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;line-height:1.6;overflow-x:auto}
+.ex{overflow-x:auto}
+</style>
+</head>
+<body>
+<nav class="home-nav" aria-label="Navigace"><a class="home-btn" href="/" aria-label="Zp&#283;t na rozcestn&#237;k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Dom&#367;</a><a class="home-btn" href="/la-web/" aria-label="Zp&#283;t na menu p&#345;edm&#283;tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>Menu</a></nav>
+<main>
+<nav class="crumbs"><a href="../index.html">← Menu</a> · <a href="0008-baze-podprostoru.html">← Báze podprostoru</a> · <a href="0010-cvicny-test-2.html">Cvičný test 2 →</a> · <a href="../reference/tahak-2.html">Tahák</a></nav>
+
+<header class="lesson">
+<div class="kicker">LA · test 2 · oblast 4 (4 body)</div>
+<h1>Lineární zobrazení: obraz a vzor</h1>
+<p class="lede">Zobrazení je zadané obrazy několika vektorů. Obraz i vzor najdeš stejným trikem: vyjádřit lineární kombinací a přenést koeficienty.</p>
+</header>
+
+<h2>1. Hlavní myšlenka</h2>
+<p>Lineární zobrazení zachovává lineární kombinace:</p>
+<div class="formula">A(α<sub>1</sub>v<sub>1</sub> + α<sub>2</sub>v<sub>2</sub> + α<sub>3</sub>v<sub>3</sub>) = α<sub>1</sub>A(v<sub>1</sub>) + α<sub>2</sub>A(v<sub>2</sub>) + α<sub>3</sub>A(v<sub>3</sub>)</div>
+<p>Když znáš obrazy vektorů báze, znáš celé zobrazení. Koeficienty α jsou <b>stejné</b> vlevo i vpravo.</p>
+
+<h2>2. Obraz vektoru u: A(u) = ?</h2>
+<div class="box rule"><ol>
+<li>Vyjádři u jako kombinaci <b>vzorů</b> (vektorů v závorkách za A): u = α<sub>1</sub>v<sub>1</sub> + α<sub>2</sub>v<sub>2</sub> + …</li>
+<li>Se stejnými koeficienty sečti <b>obrazy</b>: A(u) = α<sub>1</sub>A(v<sub>1</sub>) + α<sub>2</sub>A(v<sub>2</sub>) + …</li>
+</ol></div>
+
+<h2>3. Vzor vektoru w: A(x) = w, x = ?</h2>
+<div class="box rule"><ol>
+<li>Opačně: vyjádři w jako kombinaci <b>obrazů</b>: w = α<sub>1</sub>A(v<sub>1</sub>) + α<sub>2</sub>A(v<sub>2</sub>) + …</li>
+<li>Se stejnými koeficienty sečti <b>vzory</b>: x = α<sub>1</sub>v<sub>1</sub> + α<sub>2</sub>v<sub>2</sub> + …</li>
+</ol></div>
+<p>U zobrazení ℝ³ → ℝ² nebo P<sub>2</sub> → ℝ² jsou 2 rovnice pro 3 koeficienty, jeden je tedy parametr p a vzorů je <b>nekonečně mnoho</b>: x = x<sub>0</sub> + p·k. Na testu napiš všechny, i s p ∈ ℝ. Když soustava nemá řešení, vzor neexistuje.</p>
+<div class="box trap"><b>Nejčastější chyba:</b> prohodit, co se vyjadřuje z čeho. Hledáš obraz → rozkládáš pomocí vzorů. Hledáš vzor → rozkládáš pomocí obrazů.</div>
+<p>U <b>polynomů</b> porovnávej koeficienty u x², x a 1. Výsledný vzor je zase polynom.</p>
+
+<h2>Řešené příklady ze sbírky</h2>
+<p class="side">Úlohy na testu mají být typově podobné právě těmto. Nejdřív je zkus sám na papír, pak otevři řešení.</p>
+<div id="sol"></div>
+
+<h2>Kvíz</h2>
+<div id="q1"></div>
+
+<h2>Procvičování: nekonečné příklady</h2>
+<p class="side">Hodnoty se mění. Zlomky piš jako 3/5. Počítej na papír, jako na testu.</p>
+<h3>Obraz vektoru</h3>
+<div id="d1"></div>
+<h3>Vzor vektoru</h3>
+<div id="d2"></div>
+<h3>Obraz i vzor v jedné úloze</h3>
+<div id="d3"></div>
+
+<p class="side"><b>Zdroj:</b> cvičení 6–8 a neřešené příklady k procvičení z webu garanta předmětu (Lineární algebra pro program Informatika, VŠB-TUO, FEI).</p>
+</main>
+
+<script src="../assets/quiz.js?v=7"></script>
+<script src="../assets/la.js?v=7"></script>
+<script src="../assets/vec.js?v=7"></script>
+<script>
+const K=LA.K;
+LA.solved("sol",[
+ ['Sbírka, téma 8, příklad 4',K.map({B:[[1,-1],[-1,-1]],I:[[2,3],[1,2]],u:[5,1]})],
+ ['Sbírka, téma 8, příklad 6a',K.map({B:[[1,2,0],[1,1,1],[-1,3,-1]],I:[[2,3],[0,1],[1,4]],u:[6,1,-7]})],
+ ['Sbírka, téma 8, příklad 6b',K.map({B:[[1,2,0],[1,1,1],[-1,3,-1]],I:[[2,3],[0,1],[1,4]],u:[0,0,-4]})],
+ ['Sbírka, téma 8, příklad 7',K.map({B:[[1,1,0],[1,1,1],[0,1,0]],I:[[1,-1],[-1,2],[0,-1]],u:[-2,3,-4],w:[3,-2],poly:true})],
+ ['Cvičení 8, obraz i vzor v ℝ³',K.map({B:[[1,1,0],[0,1,1],[1,0,1]],I:[[1,2],[1,1],[-1,0]],u:[2,1,-1],w:[3,-1]})]]);
+Quiz.mount("q1",LA.mix([
+ {q:"Víme, že u = 2v<sub>1</sub> − 3v<sub>2</sub>, A(v<sub>1</sub>) = (2, 3), A(v<sub>2</sub>) = (1, 2). Pak A(u) =",a:["(1, 0)","(7, 12)","(3, 5)"],ok:0,why:"2·(2, 3) − 3·(1, 2) = (1, 0)."},
+ {q:"Hledáš vzor vektoru w. Nejdřív vyjádříš w jako kombinaci:",a:["obrazů A(v<sub>1</sub>), A(v<sub>2</sub>), …","vektorů v<sub>1</sub>, v<sub>2</sub>, …","vektorů e<sub>1</sub>, e<sub>2</sub>, …"],ok:0,why:"Koeficienty pak přeneseš na vzory v<sub>1</sub>, v<sub>2</sub>, …"},
+ {q:"Vektor k ve tvaru x = x<sub>0</sub> + p·k se zobrazí na:",a:["nulový vektor","vektor w","sám na sebe"],ok:0,why:"Patří do jádra, proto jeho přičtení obraz nezmění."},
+ {q:"Pro každé lineární zobrazení platí A(o) =",a:["o","(1, 1)","záleží na zobrazení"],ok:0,why:"A(0·u) = 0·A(u) = o."}
+]));
+LA.mount("d1",LA.G.obraz);
+LA.mount("d2",LA.G.vzor);
+LA.mount("d3",LA.G.obrazVzor);
+</script>
+</body>
+</html>
