@@ -52,5 +52,6 @@ document.getElementById('teval').onclick=()=>{let s=0;const rows=U.map(([u,w],i)
  const r=document.getElementById('res');r.hidden=false;r.innerHTML=`<p style="font-size:1.4rem;font-weight:700;margin:0">${s} z 15 bodů</p><table>${rows.join('')}</table><p class="side">Zelená políčka jsou správně, červená ne. Postup otevřeš tlačítkem u každé úlohy.</p>`;r.scrollIntoView({behavior:'smooth'});};
 let t0=null,iv=null;document.getElementById('tstart').onclick=()=>{t0=Date.now();clearInterval(iv);iv=setInterval(()=>{let s=35*60-Math.floor((Date.now()-t0)/1000);const el=document.getElementById('tclock');if(s<=0){el.textContent='Čas vypršel';clearInterval(iv);return;}el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');},250);};
 </script>
+<script src="/report.js" defer></script>
 </body>
 </html>
